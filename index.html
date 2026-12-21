@@ -1,127 +1,224 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nb">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Skifteboksen hjelper norske foreldre med sesongskiftet – sjekklister for barnehage, SFO og barneskole hele året.">
-    <meta name="theme-color" content="#2B7BB9">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Skifteboksen – Sesongskiftet gjort enkelt- online garderobe ">
-    <meta property="og:description" content="Sjekklister for hva barn skal ha på seg hver sesong – barnehage, SFO og barneskole.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="nb_NO">
-
-    <!-- Apple Web App -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Skifteboksen">
-
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' font-family='system-ui'>📦</text></svg>">
-
-    <link rel="stylesheet" href="style.css">
-    <title>Skifteboksen – Sesongskiftet gjort enkelt</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skifteboksen – sesongklær for barna / seasonal clothes for children</title>
+<meta name="description" content="Skifteboksen: hva barna har i skapet, hva som mangler og hva som kan gå videre. Ingen konto. / Skifteboksen: what your children have, what is missing and what can be handed down. No account.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F7F2FA;--lilac:#E9DDF5;--mid:#CDB7E8;--ink:#3B2A4F;--muted:#6E5C7E;--plum:#7A4FA3;--card:#FFFFFF;--line:#E2D6EE}
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+/* Språkvalg: vis bare den valgte teksten */
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:20px}
+.brand small{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:12px;color:var(--muted)}
+nav{display:flex;align-items:center}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:15px}
+nav .btn-small{background:var(--plum);color:#FFFFFF;border-radius:999px;padding:8px 16px}
+.langs{display:inline-flex;border-radius:999px;overflow:hidden;background:#FFFFFF;font-size:13px;border:1px solid var(--line);margin-left:22px}
+.langs button{padding:6px 12px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.langs button.on{background:var(--plum);color:#FFFFFF}
+.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;padding:70px 6vw 60px;background:var(--lilac)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);margin:0 0 10px}
+h1{font-family:Georgia,serif;font-size:50px;line-height:1.1;margin:0 0 16px;font-weight:700}
+.lead{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 26px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.store{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.store.primary{background:var(--ink);color:#FFFFFF}
+.store.secondary{background:#FFFFFF;color:var(--ink);border:2px solid var(--ink)}
+.note-small{font-size:13px;color:var(--muted);margin-top:12px}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.phone{width:200px;height:400px;border-radius:30px;background:var(--ink);padding:10px}
+.screen{width:100%;height:100%;border-radius:22px;overflow:hidden;background:var(--bg);padding:24px 14px 14px;display:flex;flex-direction:column;font-size:12px}
+.screen h4{font-family:Georgia,serif;font-size:17px;margin:4px 0 10px}
+.s-item{background:#FFFFFF;border-radius:12px;padding:9px 10px;margin-bottom:7px;display:flex;align-items:center;gap:8px;font-size:12px}
+.s-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--plum);flex:none}
+.s-dot.on{background:var(--plum)}
+.s-photo{height:90px;border-radius:14px;background:var(--lilac);border:1.5px dashed var(--plum);display:flex;align-items:center;justify-content:center;color:var(--plum);font-weight:700;margin-bottom:10px;font-size:12px}
+.s-chip{display:inline-block;background:#FFFFFF;border-radius:999px;padding:5px 10px;margin:0 4px 6px 0;font-size:11px;font-weight:700}
+.s-chip.on{background:var(--plum);color:#FFFFFF}
+.s-btn{margin-top:auto;background:var(--plum);color:#FFFFFF;border-radius:999px;text-align:center;padding:9px;font-weight:700;font-size:12px}
+section{padding:70px 6vw}
+h2{font-family:Georgia,serif;font-size:34px;line-height:1.2;margin:0 0 12px}
+.intro{color:var(--muted);max-width:640px;margin:0 0 36px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--line)}
+.card h3{font-family:Georgia,serif;font-size:20px;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.feat{background:var(--lilac)}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.feat-card{background:var(--card);border-radius:22px;padding:26px;display:flex;gap:18px;align-items:flex-start}
+.feat-card .mark{width:44px;height:44px;border-radius:14px;background:var(--mid);flex:none}
+.feat-card h3{font-family:Georgia,serif;font-size:19px;margin:0 0 6px}
+.feat-card p{margin:0;color:var(--muted);font-size:15px}
+.privacy{background:var(--ink);color:#F7F2FA}
+.privacy h2{color:#FFFFFF}
+.privacy .intro{color:#D9CBEA}
+.privacy .card{background:#4A3760;border-color:#4A3760;color:#F7F2FA}
+.privacy .card p{color:#D9CBEA}
+.final{text-align:center;background:var(--bg)}
+.final .stores{justify-content:center}
+footer{background:var(--lilac);padding:40px 6vw;font-size:14px;color:var(--muted)}
+footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;margin-bottom:20px}
+footer a{color:var(--ink);text-decoration:none;margin-right:14px}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .stores{justify-content:center}
+  h1{font-size:38px}
+  .cards,.features{grid-template-columns:1fr}
+  nav a{display:none}
+}
+</style>
 </head>
 <body>
-    <div id="app" class="app-container">
-        <header class="app-header">
-            <h1 class="app-title">📦 Skifteboksen</h1>
-            <p class="app-subtitle">Hva skal barn ha på seg denne sesongen?</p>
-        </header>
 
-        <main class="app-main">
-            <section class="selector-section" aria-labelledby="season-label">
-                <div class="selector-group">
-                    <label id="season-label" for="season-select" class="selector-label">Sesong</label>
-                    <select id="season-select" class="selector-input" aria-describedby="season-help">
-                        <option value="vinter">❄️ Vinter</option>
-                        <option value="var">🌱 Vår</option>
-                        <option value="sommer">☀️ Sommer</option>
-                        <option value="host">🍂 Høst</option>
-                    </select>
-                    <small id="season-help" class="selector-help">Velg hvilken sesong du trenger hjelp til</small>
-                </div>
+<header>
+  <span class="brand">Skifteboksen <small><span class="no">Uttales SHIF-tuh-bok-sen</span><span class="en">Pronounce: SHIF-tuh-bok-sen</span></small></span>
+  <nav>
+    <a href="#funksjoner"><span class="no">Funksjoner</span><span class="en">Features</span></a>
+    <a href="#for-deg"><span class="no">For deg</span><span class="en">For you</span></a>
+    <a href="#prov-paa"><span class="no">Prøv på</span><span class="en">Try on</span></a>
+    <a href="#priser"><span class="no">Priser</span><span class="en">Pricing</span></a>
+    <a href="#personvern"><span class="no">Personvern</span><span class="en">Privacy</span></a>
+    <a class="btn-small" href="#last-ned"><span class="no">Last ned appen</span><span class="en">Get the app</span></a>
+    <span class="langs" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="no" class="on">Norsk</button><button type="button" data-lang="en">English</button>
+    </span>
+  </nav>
+</header>
 
-                <div class="selector-group">
-                    <label for="context-select" class="selector-label">Setting</label>
-                    <select id="context-select" class="selector-input">
-                        <option value="barnehage">Barnehage</option>
-                        <option value="sfo">SFO</option>
-                        <option value="barneskole">Barneskole</option>
-                    </select>
-                </div>
-
-                <div class="selector-group">
-                    <label for="age-select" class="selector-label">Barnets alder</label>
-                    <select id="age-select" class="selector-input">
-                        <option value="0-1">0–1 år</option>
-                        <option value="1-3">1–3 år</option>
-                        <option value="3-6">3–6 år</option>
-                        <option value="6-10">6–10 år</option>
-                    </select>
-                </div>
-            </section>
-
-            <section class="checklist-section" aria-labelledby="checklist-title">
-                <h2 id="checklist-title" class="checklist-title">
-                    <span id="season-emoji">❄️</span>
-                    <span id="checklist-heading">Vinter barnehage</span>
-                </h2>
-
-                <div id="checklist" class="checklist" role="group" aria-labelledby="checklist-title"></div>
-
-                <div id="custom-items" class="custom-items"></div>
-
-                <form id="add-item-form" class="add-item-form">
-                    <div class="form-group">
-                        <input
-                            type="text"
-                            id="custom-item-input"
-                            placeholder="Legg til eget plagg..."
-                            class="custom-item-input"
-                            maxlength="50"
-                            aria-label="Navn på eget plagg"
-                            autocomplete="off"
-                        >
-                        <button type="submit" class="btn-add-item">
-                            ➕ Legg til
-                        </button>
-                    </div>
-                </form>
-            </section>
-
-            <section class="actions-section">
-                <button id="reset-btn" class="btn-reset">
-                    🔄 Tilbakestill
-                </button>
-
-                <div id="reset-confirm" class="reset-confirm" hidden>
-                    <p class="reset-confirm-text">Er du sikker? Dette sletter alle avkryssinger.</p>
-                    <div class="reset-confirm-actions">
-                        <button id="btn-confirm-yes" class="btn-confirm-yes">Ja, tilbakestill</button>
-                        <button id="btn-confirm-no" class="btn-confirm-no">Avbryt</button>
-                    </div>
-                </div>
-
-                <div id="celebration" class="celebration" hidden>
-                    <span class="celebration-emoji">🎉</span>
-                    <p class="celebration-text">Alt er klart! Barnet er godt kledd.</p>
-                </div>
-
-                <p class="progress-text">
-                    <span id="progress-count">0</span> / <span id="total-count">0</span> ferdig
-                </p>
-            </section>
-
-            <footer class="app-footer">
-                <p>Laget av foreldre, for foreldre i Norge 🇳🇴</p>
-                <p class="version">v1.0</p>
-            </footer>
-        </main>
+<div class="hero">
+  <div>
+    <p class="eyebrow"><span class="no">Sesongklær for barna</span><span class="en">Seasonal clothes for children</span></p>
+    <h1><span class="no">Vet alltid hva barnet har, og hva som mangler</span><span class="en">Always know what your child has, and what is missing</span></h1>
+    <p class="lead"><span class="no">Skifteboksen hjelper deg å huske hva som er i skapet, hva som kan gå videre til søsken, og hva du må kjøpe neste sesong. Ingen konto. Alt lagres på telefonen din.</span><span class="en">Skifteboksen helps you remember what is in the closet, what can be handed down to a sibling, and what to buy for next season. No account. Everything is stored on your phone.</span></p>
+    <div class="stores" id="last-ned">
+      <a class="store primary" href="#app-store">App Store</a>
+      <a class="store secondary" href="#google-play">Google Play</a>
     </div>
+    <p class="note-small"><span class="no">Lenkene aktiveres når appen er publisert.</span><span class="en">Links go live when the app is published.</span></p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone"><div class="screen">
+      <h4><span class="no">Vinter SFO</span><span class="en">Winter SFO</span></h4>
+      <div class="s-chip on"><span class="no">6–10 år</span><span class="en">6–10 years</span></div><div class="s-chip"><span class="no">Barn 1</span><span class="en">Child 1</span></div>
+      <div style="font-size:11px;color:var(--muted);margin:6px 0 8px"><span class="no">2 av 4 klart</span><span class="en">2 of 4 done</span></div>
+      <div class="s-item"><span class="s-dot on"></span><span class="no">Varme sokker</span><span class="en">Warm socks</span></div>
+      <div class="s-item"><span class="s-dot on"></span><span class="no">Vinterjakke</span><span class="en">Winter jacket</span></div>
+      <div class="s-item"><span class="s-dot"></span><span class="no">Vinterlue</span><span class="en">Winter hat</span></div>
+      <div class="s-item"><span class="s-dot"></span><span class="no">Votter</span><span class="en">Mittens</span></div>
+      <div class="s-btn"><span class="no">Legg til klær</span><span class="en">Add clothes</span></div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <h4><span class="no">Legg til klær</span><span class="en">Add clothes</span></h4>
+      <div class="s-photo"><span class="no">Bilde av klærne</span><span class="en">Photo of the clothes</span></div>
+      <div style="font-size:11px;font-weight:700;margin-bottom:6px"><span class="no">Hvem er dette for?</span><span class="en">Who is this for?</span></div>
+      <span class="s-chip on"><span class="no">Barn 1</span><span class="en">Child 1</span></span><span class="s-chip"><span class="no">Barn 2</span><span class="en">Child 2</span></span><span class="s-chip"><span class="no">Mamma</span><span class="en">Mum</span></span>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:8px;background:#FFFFFF;border-radius:10px;padding:7px"><span class="no">Bruk bare kallenavn. Alt lagres på denne enheten.</span><span class="en">Use a nickname only. Everything stays on this device.</span></div>
+      <div class="s-btn"><span class="no">Lagre klær</span><span class="en">Save clothes</span></div>
+    </div></div>
+  </div>
+</div>
 
-    <script src="app.js"></script>
+<section id="for-deg">
+  <p class="eyebrow"><span class="no">For deg</span><span class="en">For you</span></p>
+  <h2><span class="no">Laget for de som starter på nytt</span><span class="en">Made for families starting over</span></h2>
+  <p class="intro"><span class="no">Enten du flytter til et land med et annet klima, venter ditt første barn, eller har barn i barnehage og skole. Skifteboksen viser det du trenger, uten å be om mer informasjon enn det.</span><span class="en">Whether you are moving somewhere with a different climate, expecting your first child, or have children in barnehage or school. Skifteboksen shows what you need, and asks for no more than that.</span></p>
+  <div class="cards">
+    <div class="card"><h3><span class="no">Nyankomne</span><span class="en">Newcomers</span></h3><p><span class="no">Lær hva barnet trenger i en norsk vinter, og hva barnehagen og skolen forventer.</span><span class="en">Find out what a child needs for a Norwegian winter, and what barnehage and school expect.</span></p></div>
+    <div class="card"><h3><span class="no">Nye foreldre</span><span class="en">New parents</span></h3><p><span class="no">Start med det som trengs for første sesong, og hold styr på størrelsene etter hvert som barnet vokser.</span><span class="en">Start with what the first season needs, and keep track of sizes as your child grows.</span></p></div>
+    <div class="card"><h3><span class="no">Barnehage og skole</span><span class="en">Barnehage and school</span></h3><p><span class="no">Sjekklister for barnehage 1–5 år og SFO og barneskole fra 6 år, med den sesongen du er i.</span><span class="en">Checklists for barnehage ages 1–5 and SFO and primary school from age 6, for the season you are in.</span></p></div>
+  </div>
+</section>
+
+<section class="feat" id="funksjoner">
+  <p class="eyebrow"><span class="no">Funksjoner</span><span class="en">Features</span></p>
+  <h2><span class="no">Husk hva som er i skapet</span><span class="en">Remember what is in the closet</span></h2>
+  <p class="intro"><span class="no">Ikke kjøp det du allerede har. Og ikke glem det som mangler.</span><span class="en">Do not buy what you already have. And do not forget what is missing.</span></p>
+  <div class="features">
+    <div class="feat-card"><span class="mark"></span><div><h3><span class="no">Hva er i skapet?</span><span class="en">What is in the closet?</span></h3><p><span class="no">Se alle klær per barn og sesong, med bilde, størrelse og tilstand.</span><span class="en">See every child's clothes by season, with a photo, size and condition.</span></p></div></div>
+    <div class="feat-card"><span class="mark"></span><div><h3><span class="no">Overlevering</span><span class="en">Hand-me-downs</span></h3><p><span class="no">Se hva som kan gå videre til et søsken, og hvor klærne er akkurat nå.</span><span class="en">See what can be passed on to a sibling, and where the clothes are right now.</span></p></div></div>
+    <div class="feat-card"><span class="mark"></span><div><h3><span class="no">Sesongsjekkliste</span><span class="en">Season checklist</span></h3><p><span class="no">Vinter, vår, sommer og høst, med egne lister for barnehage og skole.</span><span class="en">Winter, spring, summer and autumn, with separate lists for barnehage and school.</span></p></div></div>
+    <div class="feat-card"><span class="mark"></span><div><h3><span class="no">Kallenavn og personvern</span><span class="en">Nicknames and privacy</span></h3><p><span class="no">Bruk bare kallenavn, opptil seks personer. Ingen fødselsdato, ingen fullt navn.</span><span class="en">Use nicknames only, for up to six people. No birth dates and no full names.</span></p></div></div>
+  </div>
+</section>
+
+<section id="prov-paa">
+  <p class="eyebrow"><span class="no">Prøv på</span><span class="en">Try on</span></p>
+  <h2><span class="no">Se hvordan klærne ser ut på figuren</span><span class="en">See how the clothes look on a figure</span></h2>
+  <p class="intro"><span class="no">Velg en figur uten ansikt, og slå klærne av og på. Du ser passformen før du kjøper, eller før du gir klærne videre til et søsken.</span><span class="en">Choose a figure with no face, and switch the clothes on and off. See how they fit before you buy them, or before you pass them on to a sibling.</span></p>
+  <div class="cards">
+    <div class="card"><h3><span class="no">Jente og gutt</span><span class="en">Girl and boy</span></h3><p><span class="no">Figurer for barn, med hår, lue, jakke og bukse, uten ansikt.</span><span class="en">Child figures with hair, hat, jacket and trousers, with no face.</span></p></div>
+    <div class="card"><h3><span class="no">Kvinne og mann</span><span class="en">Woman and man</span></h3><p><span class="no">Voksenfigurer, slik at foreldre ser klærne på en voksen kropp.</span><span class="en">Adult figures, so parents can see the clothes on an adult body.</span></p></div>
+    <div class="card"><h3><span class="no">Hudtone</span><span class="en">Skin tone</span></h3><p><span class="no">Seks hudtoner, valgt av brukeren selv.</span><span class="en">Six skin tones, chosen by the user.</span></p></div>
+  </div>
+</section>
+
+<section id="priser" class="feat">
+  <p class="eyebrow"><span class="no">Priser</span><span class="en">Pricing</span></p>
+  <h2><span class="no">Gratis å komme i gang</span><span class="en">Free to get started</span></h2>
+  <p class="intro"><span class="no">Grunnversjonen er gratis for opptil to barn: sesongsjekkliste, bildeopplegget og eksport av zip-fil. Har du flere enn to barn, kjøper du appen en gang. Prisen settes etter at vi har testet den med foreldre.</span><span class="en">The basic version is free for up to two children: the season checklist, the photo flow and zip export. If you have more than two children, you buy the app once. The price will be set after we test it with parents.</span></p>
+  <div class="cards">
+    <div class="card"><h3><span class="no">Gratis</span><span class="en">Free</span></h3><p><span class="no">Sesongsjekkliste, opptil to barn, bilder av klær og eksport av zip-fil.</span><span class="en">Season checklist, up to two children, clothes photos and zip export.</span></p></div>
+    <div class="card"><h3><span class="no">Engangskjøp</span><span class="en">One-time purchase</span></h3><p><span class="no">Kreves når du har mer enn to barn. Låser også opp overleveringsliste, prøv på med figuren, og flere land og sesonger.</span><span class="en">Needed when you have more than two children. Also unlocks the hand-me-down list, try on, and more countries and seasons.</span></p></div>
+    <div class="card"><h3><span class="no">Kjøp meg en kaffe</span><span class="en">Buy me a coffee</span></h3><p><span class="no">Frivillig støtte. Gir ingen ekstra funksjoner.</span><span class="en">Optional support. It adds no features.</span></p></div>
+  </div>
+</section>
+
+<section class="privacy" id="personvern">
+  <p class="eyebrow" style="color:#CDB7E8"><span class="no">Personvern</span><span class="en">Privacy</span></p>
+  <h2><span class="no">Ingen konto. Ingen skylagring.</span><span class="en">No account. No cloud storage.</span></h2>
+  <p class="intro"><strong><span class="no">Vi lagrer ikke personopplysninger på serveren vår.</span><span class="en">We do not save your personal data on our server.</span></strong><br><span class="no">Alt du legger inn, blir på telefonen din. Appen virker uten nett etter første besøk. Vil du flytte data til en ny telefon, lager du en zip-fil selv.</span><span class="en">Everything you enter stays on your phone. The app works offline after your first visit. To move data to a new phone, you make a zip file yourself.</span></p>
+  <div class="cards">
+    <div class="card"><h3><span class="no">Bare klær på bilder</span><span class="en">Only clothes in photos</span></h3><p><span class="no">Vi tar ikke bilder av barn. Bare klærne.</span><span class="en">We do not take photos of children. Only the clothes.</span></p></div>
+    <div class="card"><h3><span class="no">Ingen innlogging</span><span class="en">No sign-in</span></h3><p><span class="no">Du trenger ingen konto for å komme i gang.</span><span class="en">You do not need an account to get started.</span></p></div>
+    <div class="card"><h3><span class="no">Eksport du kontrollerer</span><span class="en">Export you control</span></h3><p><span class="no">Du bestemmer selv hvor zip-filen lagres.</span><span class="en">You choose where the zip file is saved.</span></p></div>
+  </div>
+</section>
+
+<section class="final">
+  <h2><span class="no">Klar til å starte sesongen?</span><span class="en">Ready to start the season?</span></h2>
+  <p class="intro"><span class="no">Last ned appen og legg inn det første plagget på under ett minutt.</span><span class="en">Download the app and add your first item in under a minute.</span></p>
+  <div class="stores">
+    <a class="store primary" href="#app-store">App Store</a>
+    <a class="store secondary" href="#google-play">Google Play</a>
+  </div>
+</section>
+
+<footer>
+  <div class="cols">
+    <div>
+      <strong style="color:var(--ink)">Skifteboksen</strong><br>
+      <span class="no">Uttales SHIF-tuh-bok-sen</span><span class="en">Pronounce: SHIF-tuh-bok-sen</span>
+    </div>
+    <div>
+      <a href="#funksjoner"><span class="no">Funksjoner</span><span class="en">Features</span></a>
+      <a href="#personvern"><span class="no">Personvern</span><span class="en">Privacy</span></a>
+      <a href="#kontakt"><span class="no">Kontakt</span><span class="en">Contact</span></a>
+    </div>
+    <div class="langs" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="no" class="on">Norsk</button><button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+  <div>© 2026 Skifteboksen</div>
+</footer>
+
+<script>
+// Velg språk: engelsk hvis nettleseren er engelsk, ellers norsk. Brukeren kan bytte når som helst.
+(function(){
+  const root = document.documentElement;
+  function setLang(lang){
+    root.classList.toggle("en", lang === "en");
+    root.lang = lang === "en" ? "en" : "nb";
+    document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on", b.dataset.lang === lang));
+  }
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click", ()=>setLang(b.dataset.lang)));
+  setLang((navigator.language || "nb").toLowerCase().startsWith("en") ? "en" : "no");
+})();
+</script>
 </body>
 </html>
