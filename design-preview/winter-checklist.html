@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skifteboksen – vinter-sjekkliste</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px 24px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F1EA;color:#1E2A2D}
+h1{font-size:22px;margin:0 0 6px}
+p.lead{margin:0 0 24px;font-size:14px;color:#5B6666}
+.phone{width:390px;height:844px;border-radius:32px;overflow:hidden;margin:0 auto;border:8px solid #1E2A2D;background-color:#1F5F8B;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%237CC4E4' stroke-width='2' stroke-linecap='round'><g opacity='1'><path d='M30 14V40M18 22L42 32M18 32L42 22'/><path d='M90 58V80M80 64L100 74M80 74L100 64'/><path d='M22 92V110M14 98L30 104M14 104L30 98'/><path d='M96 6V22M90 11L102 17M90 17L102 11'/></g></svg>");background-size:120px 120px;display:flex;flex-direction:column;padding:44px 20px 24px;color:#FFFFFF}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.lang{display:inline-flex;border:2px solid #FFFFFF;border-radius:999px;overflow:hidden;font-size:12px}
+.lang span{padding:4px 10px}
+.lang .on{background:#FFFFFF;color:#1F5F8B}
+h2{font-size:32px;line-height:1.05;margin:18px 0 4px;letter-spacing:-.01em}
+.sub{font-size:14px}
+.dashes{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:18px}
+.dashes i{height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.dashes i.on{background:#FFFFFF}
+.count{font-size:14px;font-weight:700;margin:12px 0 10px}
+.item{display:flex;gap:12px;align-items:center;background:#FFFFFF;color:#1E2A2D;border-radius:18px;padding:14px 16px;font-size:16px;font-weight:600;margin-bottom:10px}
+.box{width:26px;height:26px;border-radius:50%;border:2px solid #1F5F8B;flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#1F5F8B}
+.item.done{color:#5B6666}
+.item.done span.t{text-decoration:line-through}
+.cta{margin-top:auto;background:#FFFFFF;color:#1F5F8B;border-radius:999px;padding:16px;text-align:center;font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<h1>Skifteboksen – vinter-sjekkliste (prøve)</h1>
+<p class="lead">Blå bakgrunn med snøfnugg i flate farger. Hvit tekst på blå, og hvite kort for avkrysning.</p>
+<div class="phone">
+  <div class="row"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+  <h2>Vinter<br>SFO</h2>
+  <div class="sub">6–10 år · Barnehage 3–6 år</div>
+  <div class="dashes"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="count">2 av 4 klart</div>
+  <div class="item done"><span class="box on"></span><span class="t">Varme sokker</span></div>
+  <div class="item done"><span class="box on"></span><span class="t">Vinterjakke</span></div>
+  <div class="item"><span class="box"></span><span>Vinterlue</span></div>
+  <div class="item"><span class="box"></span><span>Votter</span></div>
+  <div class="cta">Legg til klær</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skifteboksen – prøv på (prototype 2)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 16px;font-family:"Helvetica Neue",Arial,sans-serif;background:#EFEBE4;color:#222;display:flex;flex-direction:column;align-items:center}
+.hint{font-size:14px;color:#5B5B5B;margin:0 0 16px;max-width:440px;text-align:center}
+.phone{position:relative;width:390px;height:844px;border-radius:30px;overflow:hidden;border:7px solid #1E2A2D;background:#9CC7DB;--accent:#2D6E95;--card:#F5F9FB;--text:#1C3442;display:flex;flex-direction:column;padding:40px 20px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--text)}
+.lang{display:inline-flex;border-radius:999px;overflow:hidden;font-size:12px;background:#FFFFFF}
+.lang span{padding:4px 10px;color:var(--text)}
+.lang .on{background:var(--accent);color:#FFFFFF}
+h2{font-family:Georgia,serif;font-size:24px;margin:14px 0 4px;color:var(--text);text-align:center}
+.sub{font-size:13px;color:var(--text);text-align:center;margin:0 0 12px}
+.stage{background:var(--card);border-radius:26px;padding:8px;display:flex;justify-content:center}
+.opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.opt{background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid transparent}
+.opt.on{background:var(--accent);color:#FFFFFF}
+.swatches{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #FFFFFF;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sw.on{box-shadow:0 0 0 3px var(--accent)}
+.list{background:var(--card);border-radius:22px;padding:4px;margin-top:auto}
+.li{display:flex;gap:12px;align-items:center;padding:11px 12px;font-size:15px;color:var(--text);border-bottom:1px solid rgba(0,0,0,.08);cursor:pointer}
+.li:last-child{border-bottom:0}
+.sq{width:20px;height:20px;border-radius:6px;border:2px solid var(--accent);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#FFFFFF}
+.sq.on{background:var(--accent)}
+.li .c{width:16px;height:16px;border-radius:50%;margin-left:auto;border:1px solid rgba(0,0,0,.2)}
+.note{font-size:12px;color:var(--text);text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+<p class="hint">Prøv på: velg en modell og slå klær av og på. Modellen er en generisk figur uten ansikt, ikke et bilde av et barn.</p>
+<div class="phone" id="phone">
+  <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+  <h2>Prøv på</h2>
+  <p class="sub" id="sub"></p>
+  <div class="stage"><svg id="doll" width="250" height="300" viewBox="0 0 200 340"></svg></div>
+  <div class="opts" id="figures"></div>
+  <div class="swatches" id="skins"></div>
+  <div class="list" id="garments"></div>
+  <p class="note">Klærne du velger, vises på figuren. Ingen bilder lagres på en server.</p>
+</div>
+
+<script>
+// Proporsjoner per figur (SVG-enheter, viewBox 200 x 340)
+const FIGURES = {
+  "Jente":  {headR:25, hs:19, ws:15, hp:18, torso:70, legs:86, arm:8,  hair:"pigtails"},
+  "Gutt":   {headR:25, hs:21, ws:19, hp:20, torso:72, legs:88, arm:8,  hair:"short"},
+  "Kvinne": {headR:23, hs:21, ws:14, hp:26, torso:100, legs:118, arm:8, hair:"long"},
+  "Mann":   {headR:24, hs:29, ws:24, hp:26, torso:108, legs:126, arm:10, hair:"short"}
+};
+const SKINS = ["#F6DCC4","#E9B98F","#C98E5F","#A66A41","#7C4A2D","#4E2F1F"];
+const GARMENTS = [
+  {id:"hat",    n:"Lue",         c:"#E8A086"},
+  {id:"scarf",  n:"Skjerf",      c:"#CDB7E8"},
+  {id:"jacket", n:"Vinterjakke", c:"#2D6E95"},
+  {id:"gloves", n:"Votter",      c:"#F0B65B"},
+  {id:"pants",  n:"Bukse",       c:"#3B2A4F"},
+  {id:"boots",  n:"Støvler",     c:"#6E5C7E"}
+];
+const HAIR = "#5A3A24";
+const INK = "#1E2A2D";
+const state = {figure:"Jente", skin:SKINS[1], on:{hat:true, jacket:true, pants:true, boots:true, gloves:false, scarf:false}};
+const $ = s=>document.querySelector(s);
+
+function drawDoll(){
+  const f = FIGURES[state.figure];
+  const cx = 100;
+  const headCy = 12 + f.headR;              // hode øverst
+  const neckY = headCy + f.headR - 2;       // hals
+  const shY = neckY + 6;                    // skuldrene
+  const waistY = shY + f.torso*0.55;        // midje
+  const hipY = shY + f.torso;               // hofter
+  const footY = hipY + f.legs;              // føtter
+  const { hs, ws, hp } = f;
+  const legW = hp*0.78;
+  const legGap = hp*0.42;
+  const g = state.on;
+  const sk = state.skin;
+  let s = "";
+
+  // Tvillingfletter med sløyfer (Jente)
+  const hairC = state.figure === "Jente" ? "#E6C27A" : state.figure === "Gutt" ? "#8A5A36" : HAIR;
+  const JC = state.figure === "Jente" ? "#CDB7E8" : state.figure === "Gutt" ? "#9CC7DB" : GARMENTS[2].c;
+  if(f.hair === "pigtails"){
+    for(const side of [-1,1]){
+      const tx = cx + side*(f.headR+4);
+      s += `<ellipse cx="${tx}" cy="${headCy+f.headR*1.1}" rx="${f.headR*0.42}" ry="${f.headR*1.5}" fill="${hairC}" stroke="${INK}" stroke-width="2.5"/>`;
+    }
+  }
+  // Langt hår bak hodet
+  if(f.hair === "long"){
+    s += `<path d="M${cx-f.headR-6} ${headCy} Q${cx-f.headR-8} ${hipY-10} ${cx-hs-2} ${shY+f.torso*0.6} L${cx+hs+2} ${shY+f.torso*0.6} Q${cx+f.headR+8} ${hipY-10} ${cx+f.headR+6} ${headCy} A${f.headR+6} ${f.headR+6} 0 0 0 ${cx-f.headR-6} ${headCy}Z" fill="${HAIR}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+
+  // Armer (hud), bak kroppen
+  const armW = f.arm;
+  const handY = shY + f.torso*0.62;
+  const armL = `M${cx-hs} ${shY+4} L${cx-hs-8} ${handY}`;
+  const armR = `M${cx+hs} ${shY+4} L${cx+hs+8} ${handY}`;
+  s += `<path d="${armL}" stroke="${INK}" stroke-width="${armW+3}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${armR}" stroke="${INK}" stroke-width="${armW+3}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${armL}" stroke="${sk}" stroke-width="${armW}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${armR}" stroke="${sk}" stroke-width="${armW}" stroke-linecap="round" fill="none"/>`;
+
+  // Ben (hud)
+  const legL = `M${cx-legGap} ${hipY} L${cx-legGap-2} ${footY-8}`;
+  const legR = `M${cx+legGap} ${hipY} L${cx+legGap+2} ${footY-8}`;
+  s += `<path d="${legL}" stroke="${INK}" stroke-width="${legW+3}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${legR}" stroke="${INK}" stroke-width="${legW+3}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${legL}" stroke="${sk}" stroke-width="${legW}" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="${legR}" stroke="${sk}" stroke-width="${legW}" stroke-linecap="round" fill="none"/>`;
+
+  // Kroppssilhuett (hud og torso i ett)
+  const torsoD = `M${cx-hs} ${shY} Q${cx} ${shY-6} ${cx+hs} ${shY} Q${cx+ws+2} ${waistY-14} ${cx+ws} ${waistY} Q${cx+hp} ${hipY-8} ${cx+hp} ${hipY} L${cx-hp} ${hipY} Q${cx-hp} ${hipY-8} ${cx-ws} ${waistY} Q${cx-ws-2} ${waistY-14} ${cx-hs} ${shY}Z`;
+  s += `<path d="${torsoD}" fill="${sk}" stroke="${INK}" stroke-width="2.5"/>`;
+
+  // Hode og hals
+  s += `<rect x="${cx-7}" y="${neckY-4}" width="14" height="12" fill="${sk}" stroke="${INK}" stroke-width="2.5"/>`;
+  s += `<circle cx="${cx}" cy="${headCy}" r="${f.headR}" fill="${sk}" stroke="${INK}" stroke-width="2.5"/>`;
+
+  // Hår foran (pannelugg / kort hår)
+  if(f.hair === "long" || f.hair === "pigtails"){
+    s += `<path d="M${cx-f.headR} ${headCy} Q${cx-f.headR+2} ${headCy-f.headR-4} ${cx} ${headCy-f.headR-2} Q${cx+f.headR-2} ${headCy-f.headR-4} ${cx+f.headR} ${headCy} Q${cx+8} ${headCy-8} ${cx} ${headCy-8} Q${cx-8} ${headCy-8} ${cx-f.headR} ${headCy}Z" fill="${hairC}" stroke="${INK}" stroke-width="2.5"/>`;
+  } else {
+    s += `<path d="M${cx-f.headR} ${headCy-4} Q${cx-f.headR+2} ${headCy-f.headR-3} ${cx} ${headCy-f.headR-2} Q${cx+f.headR-2} ${headCy-f.headR-3} ${cx+f.headR} ${headCy-4} Q${cx+6} ${headCy-12} ${cx-6} ${headCy-12} Q${cx-f.headR+6} ${headCy-10} ${cx-f.headR} ${headCy-4}Z" fill="${hairC}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+
+  // --- Klær ---
+  if(g.pants){
+    const pL = `M${cx-legGap} ${hipY-6} L${cx-legGap-2} ${footY-14}`;
+    const pR = `M${cx+legGap} ${hipY-6} L${cx+legGap+2} ${footY-14}`;
+    s += `<path d="${pL}" stroke="${INK}" stroke-width="${legW+5}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${pR}" stroke="${INK}" stroke-width="${legW+5}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${pL}" stroke="${GARMENTS[4].c}" stroke-width="${legW+2}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${pR}" stroke="${GARMENTS[4].c}" stroke-width="${legW+2}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="M${cx-hp} ${hipY-4} L${cx+hp} ${hipY-4} L${cx+hp-1} ${hipY+10} L${cx-hp+1} ${hipY+10}Z" fill="${GARMENTS[4].c}" stroke="${INK}" stroke-width="2"/>`;
+  }
+  if(g.boots){
+    s += `<ellipse cx="${cx-legGap-3}" cy="${footY-4}" rx="${legW*0.78}" ry="8" fill="${GARMENTS[5].c}" stroke="${INK}" stroke-width="2"/>`;
+    s += `<ellipse cx="${cx+legGap+3}" cy="${footY-4}" rx="${legW*0.78}" ry="8" fill="${GARMENTS[5].c}" stroke="${INK}" stroke-width="2"/>`;
+  }
+  if(g.jacket){
+    const jT = `M${cx-hs-3} ${shY-1} Q${cx} ${shY-8} ${cx+hs+3} ${shY-1} Q${cx+ws+4} ${waistY-14} ${cx+ws+3} ${waistY+4} L${cx+ws+5} ${hipY-2} L${cx-ws-5} ${hipY-2} L${cx-ws-3} ${waistY+4} Q${cx-ws-4} ${waistY-14} ${cx-hs-3} ${shY-1}Z`;
+    // ermer over armene
+    const sL = `M${cx-hs} ${shY+4} L${cx-hs-8} ${shY+f.torso*0.42}`;
+    const sR = `M${cx+hs} ${shY+4} L${cx+hs+8} ${shY+f.torso*0.42}`;
+    s += `<path d="${sL}" stroke="${INK}" stroke-width="${armW+6}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${sR}" stroke="${INK}" stroke-width="${armW+6}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${sL}" stroke="${JC}" stroke-width="${armW+4}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${sR}" stroke="${JC}" stroke-width="${armW+4}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${jT}" fill="${JC}" stroke="${INK}" stroke-width="2.5"/>`;
+    s += `<line x1="${cx}" y1="${shY+8}" x2="${cx}" y2="${hipY-4}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`;
+  }
+  if(g.scarf){
+    s += `<rect x="${cx-hs+4}" y="${shY-6}" width="${(hs-4)*2}" height="10" rx="5" fill="${GARMENTS[1].c}" stroke="${INK}" stroke-width="2"/>`;
+  }
+  if(g.gloves){
+    s += `<circle cx="${cx-hs-8}" cy="${handY+4}" r="${armW*0.8}" fill="${GARMENTS[3].c}" stroke="${INK}" stroke-width="2"/>`;
+    s += `<circle cx="${cx+hs+8}" cy="${handY+4}" r="${armW*0.8}" fill="${GARMENTS[3].c}" stroke="${INK}" stroke-width="2"/>`;
+  }
+  if(g.hat){
+    s += `<path d="M${cx-f.headR-2} ${headCy-4} Q${cx} ${headCy-f.headR-14} ${cx+f.headR+2} ${headCy-4} Z" fill="${GARMENTS[0].c}" stroke="${INK}" stroke-width="2.5"/>`;
+    s += `<rect x="${cx-f.headR-3}" y="${headCy-8}" width="${(f.headR+3)*2}" height="8" rx="4" fill="${GARMENTS[0].c}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+
+  $("#doll").innerHTML = s;
+}
+
+function render(){
+  const adult = state.figure === "Kvinne" || state.figure === "Mann";
+  $("#sub").textContent = `Vinter · ${adult ? "Voksen" : "Barn"}`;
+  $("#figures").innerHTML = Object.keys(FIGURES).map(k=>`<span class="opt ${state.figure===k?"on":""}" data-fig="${k}">${k}</span>`).join("");
+  $("#skins").innerHTML = SKINS.map(c=>`<span class="sw ${state.skin===c?"on":""}" data-skin="${c}" style="background:${c}"></span>`).join("");
+  $("#garments").innerHTML = GARMENTS.map(gm=>`<div class="li" data-g="${gm.id}"><span class="sq ${state.on[gm.id]?"on":""}">${state.on[gm.id]?"✓":""}</span><span>${gm.n}</span><span class="c" style="background:${gm.c}"></span></div>`).join("");
+  drawDoll();
+}
+
+document.getElementById("phone").addEventListener("click", e=>{
+  const t = e.target;
+  const f = t.closest("[data-fig]"); if(f){ state.figure = f.dataset.fig; render(); return; }
+  const s = t.closest("[data-skin]"); if(s){ state.skin = s.dataset.skin; render(); return; }
+  const g = t.closest("[data-g]"); if(g){ const id = g.dataset.g; state.on[id] = !state.on[id]; render(); return; }
+});
+render();
+</script>
+</body>
+</html>
