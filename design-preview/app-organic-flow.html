@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skifteboksen – komplett flyt (organisk stil)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 16px;font-family:"Helvetica Neue",Arial,sans-serif;background:#EFEBE4;color:#222;display:flex;flex-direction:column;align-items:center}
+.hint{font-size:14px;color:#5B5B5B;margin:0 0 16px;max-width:440px;text-align:center}
+.phone{position:relative;width:390px;height:844px;border-radius:30px;overflow:hidden;border:7px solid #1E2A2D;background:var(--base);--accent:#2D6E95;--card:#F5F9FB;--text:#1C3442;--on:#FFFFFF}
+svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.screen{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;padding:40px 22px 22px;overflow:auto}
+.screen.active{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--text)}
+.lang{display:inline-flex;border-radius:999px;overflow:hidden;font-size:12px;background:#FFFFFF}
+.lang span{padding:4px 10px;color:var(--text)}
+.lang .on{background:var(--accent);color:var(--on)}
+.pill-title{align-self:center;border-radius:999px;padding:10px 22px;font-family:Georgia,serif;font-weight:700;font-size:18px;background:var(--card);color:var(--text);margin-top:20px;text-align:center}
+h2{font-family:Georgia,serif;font-size:26px;line-height:1.15;margin:18px 0 8px;color:var(--text);text-align:center}
+.sub{font-size:14px;color:var(--text);text-align:center;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);color:var(--text);border-radius:22px;padding:14px 16px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:22px;overflow:hidden;margin-top:8px}
+.tiles div{padding:16px 12px;text-align:center;font-size:14px;color:var(--text);font-weight:700}
+.tiles div+div{border-left:1.5px solid var(--accent)}
+.tiles .on{background:var(--accent);color:var(--on)}
+.list{background:var(--card);border-radius:22px;padding:4px;margin-bottom:12px}
+.li{display:flex;gap:12px;align-items:center;padding:12px;font-size:15px;color:var(--text);border-bottom:1px solid rgba(0,0,0,.08);cursor:pointer}
+.li:last-child{border-bottom:0}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);flex:none;display:flex;align-items:center;justify-content:center}
+.dot.on{background:var(--accent)}
+.done span.t{text-decoration:line-through;opacity:.6}
+.opt{display:inline-block;background:var(--card);color:var(--text);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;margin:0 6px 8px 0;cursor:pointer;border:2px solid transparent}
+.opt.on{background:var(--accent);color:var(--on)}
+.opt.dash{background:transparent;border:2px dashed var(--text);color:var(--text)}
+.season-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.season-row .opt{margin:0;text-align:center;padding:10px 0}
+.cta{margin-top:auto;align-self:center;border-radius:999px;padding:14px 28px;background:var(--accent);color:var(--on);font-family:Georgia,serif;font-weight:700;font-size:16px;cursor:pointer;border:0;width:100%}
+.ghost{background:transparent;color:var(--text);border:2px solid var(--text)}
+.btnrow{margin-top:auto;display:flex;gap:10px}
+.btnrow .cta{margin-top:0;width:auto;flex:1}
+.photo{height:210px;border-radius:26px;background:var(--card);border:2px dashed var(--accent);display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:700;margin:6px 0 14px;cursor:pointer;text-align:center;padding:16px;font-family:Georgia,serif}
+.photo.taken{background:var(--accent);color:var(--on);border-style:solid}
+.note{font-size:13px;line-height:1.5;color:var(--text);background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.sec{font-size:13px;font-weight:700;color:var(--text);margin:8px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 6px}
+.dots i{width:24px;height:6px;border-radius:3px;background:rgba(0,0,0,.15)}
+.dots i.on{background:var(--accent)}
+.done-big{text-align:center;margin-top:40px}
+.toast{position:absolute;left:22px;right:22px;bottom:24px;z-index:5;background:var(--text);color:#FFFFFF;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<p class="hint">Klikkbar prototype i organisk stil: forside, velkomst, sesong, setting og alder, personer, personvern (i stedet for innlogging), sjekkliste, legg til klær og lagret. Start på forsiden.</p>
+<div class="phone" id="phone">
+
+  <!-- Forside -->
+  <section class="screen active" data-s="home">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="pill-title">Skifteboksen</div>
+    <h2>Sesongklær for barna, uten konto</h2>
+    <p class="sub">Hold oversikt over hva barna trenger neste sesong. Alt lagres på denne enheten.</p>
+    <div class="season-row" id="homeSeasons"></div>
+    <button class="cta" data-go="welcome">Kom i gang</button>
+  </section>
+
+  <!-- Velkomst -->
+  <section class="screen" data-s="welcome">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <h2>Velkommen</h2>
+    <p class="sub">Uttales SHIF-tuh-bok-sen. Vi spør bare om det vi trenger for å foreslå klær.</p>
+    <div class="card" style="font-size:14px;line-height:1.5">Bilder viser bare klær, aldri barn. Ingen navn, fødselsdato eller skole lagres.</div>
+    <button class="cta" data-go="season">Neste</button>
+  </section>
+
+  <!-- Sesong -->
+  <section class="screen" data-s="season">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+    <h2>Hvilken sesong?</h2>
+    <p class="sub">Vi foreslår sesongen ut fra datoen. Du kan endre den når som helst.</p>
+    <div class="season-row" id="seasonPick"></div>
+    <div class="btnrow"><button class="cta ghost" data-go="welcome">Tilbake</button><button class="cta" data-go="setting">Neste</button></div>
+  </section>
+
+  <!-- Setting og alder -->
+  <section class="screen" data-s="setting">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <h2>Barnehage eller skole?</h2>
+    <p class="sub">Barnehage gjelder 1–5 år. SFO og barneskole starter ved 6 år.</p>
+    <div class="sec">Setting</div>
+    <div id="settingOpts"></div>
+    <div class="sec">Alder</div>
+    <div id="ageOpts"></div>
+    <div class="btnrow"><button class="cta ghost" data-go="season">Tilbake</button><button class="cta" data-go="people">Neste</button></div>
+  </section>
+
+  <!-- Personer -->
+  <section class="screen" data-s="people">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <h2>Hvem er dette for?</h2>
+    <p class="sub">Bruk bare kallenavn. Opptil seks personer.</p>
+    <div class="note">Ikke skriv fullt navn, fødselsdato, skole eller helseopplysninger.</div>
+    <div id="peopleList"></div>
+    <div class="btnrow"><button class="cta ghost" data-go="setting">Tilbake</button><button class="cta" data-go="privacy">Neste</button></div>
+  </section>
+
+  <!-- Personvern (erstatter innlogging) -->
+  <section class="screen" data-s="privacy">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h2>Ingen innlogging</h2>
+    <p class="sub">Skifteboksen har ingen konto og ingen server. Alt du legger inn, blir værende på denne enheten.</p>
+    <div class="card" style="font-size:14px;line-height:1.5">Vil du flytte data til en annen enhet, eksporterer du en zip-fil selv i Innstillinger.</div>
+    <div class="card" style="font-size:14px;line-height:1.5">Appen virker uten nett etter første besøk.</div>
+    <button class="cta" data-go="home2">Start sjekklisten</button>
+  </section>
+
+  <!-- Sjekkliste -->
+  <section class="screen" data-s="home2">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="pill-title" id="pillTitle">Vinter SFO</div>
+    <p class="sub" id="sub2" style="margin-top:10px">6–10 år · Barn 1</p>
+    <div class="tiles"><div class="on" id="tileCount">2/4</div><div id="tileAll">Hele listen</div></div>
+    <div class="list" id="checkList" style="margin-top:14px"></div>
+    <button class="cta" data-go="add">Legg til klær</button>
+  </section>
+
+  <!-- Legg til klær -->
+  <section class="screen" data-s="add">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <h2>Legg til klær</h2>
+    <div class="photo" id="photo">Trykk for å ta bilde av klærne</div>
+    <div class="sec">Hvem er dette for?</div>
+    <div id="addPeople"></div>
+    <div class="note">Bruk bare kallenavn. Alt lagres på denne enheten.</div>
+    <div class="btnrow"><button class="cta ghost" data-go="home2">Avbryt</button><button class="cta" id="saveBtn">Lagre klær</button></div>
+  </section>
+
+  <!-- Lagret -->
+  <section class="screen" data-s="saved">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="done-big">
+      <div class="pill-title" style="font-size:20px">Lagret</div>
+      <h2 style="margin-top:20px">Klærne er på listen</h2>
+      <p class="sub" id="savedSub"></p>
+    </div>
+    <button class="cta" data-go="home2" style="margin-top:auto">Tilbake til sjekklisten</button>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const THEMES = {
+  "Vinter": {base:"#9CC7DB", b1:"#BBDAE7", b2:"#6FA6C4", card:"#F5F9FB", text:"#1C3442", accent:"#2D6E95", on:"#FFFFFF", motif:`<g fill="none" stroke="#F5F9FB" stroke-width="2" stroke-linecap="round"><path d="M300 100V130M288 108L312 122M288 122L312 108"/><path d="M60 620V648M48 628L72 642M48 642L72 628"/><path d="M330 560V584M320 566L340 578M320 578L340 566"/></g>`},
+  "Vår": {base:"#B5DB9C", b1:"#CDE8B8", b2:"#86BF6E", card:"#FAFCF4", text:"#22391C", accent:"#3F7A35", on:"#FFFFFF", motif:`<g fill="#F5C9D6"><circle cx="300" cy="104" r="12"/><circle cx="314" cy="118" r="7"/></g><g fill="#3F7A35"><path d="M70 640C60 618 74 602 90 606C96 622 86 636 70 640Z"/><path d="M84 646C100 634 118 640 120 656C106 664 90 660 84 646Z"/></g>`},
+  "Sommer": {base:"#F6CD7A", b1:"#FBE0A4", b2:"#EFA446", card:"#FFF9EC", text:"#3A2A10", accent:"#D9731F", on:"#FFFFFF", motif:`<circle cx="308" cy="98" r="22" fill="#FFF0C2"/><g stroke="#FFF0C2" stroke-width="3" stroke-linecap="round"><path d="M308 60V68M308 128V136M270 98H278M338 98H346"/></g>`},
+  "Høst": {base:"#E8A086", b1:"#F3BDA5", b2:"#D36A4B", card:"#FBF1EA", text:"#3B1D14", accent:"#9A3F26", on:"#FFFFFF", motif:`<g fill="#F0B65B"><path d="M300 90C286 80 290 62 306 60C312 76 310 86 300 90Z"/><path d="M60 620C46 610 50 594 64 592C70 606 68 616 60 620Z"/></g>`}
+};
+const people = [{n:"Mamma"},{n:"Barn 1"},{n:"Barn 2"}];
+const ITEMS = [{n:"Varme sokker",d:true},{n:"Vinterjakke",d:true},{n:"Vinterlue",d:false},{n:"Votter",d:false}];
+const state = {season:"Vinter", setting:"SFO", age:"6–10 år", person:"Barn 1", photo:false, items:ITEMS.map(i=>({...i}))};
+const ages = {Barnehage:["1–3 år","3–6 år"], SFO:["6–10 år"], Barneskole:["6–10 år"]};
+const $ = s=>document.querySelector(s);
+const phone = $("#phone");
+
+// Solid organic background, one per season, drawn behind each screen
+function bgSvg(t){
+  return `<svg class="bg" viewBox="0 0 390 844" preserveAspectRatio="none">
+    <rect width="390" height="844" fill="${t.base}"/>
+    <path d="M0 0H390V170C340 120 300 150 250 130C200 110 170 60 110 70C60 78 30 110 0 100Z" fill="${t.b1}"/>
+    <path d="M0 560C60 520 100 560 150 590C200 620 220 580 260 600C300 620 340 600 390 580V844H0Z" fill="${t.b1}"/>
+    <path d="M0 640C40 610 80 650 120 690C160 730 220 700 260 730C300 760 350 750 390 740V844H0Z" fill="${t.b2}"/>
+    <circle cx="158" cy="132" r="8" fill="${t.b2}"/><circle cx="196" cy="168" r="14" fill="${t.b2}"/><circle cx="36" cy="200" r="7" fill="${t.b2}"/>
+    <circle cx="352" cy="640" r="12" fill="${t.b1}"/>
+    ${t.motif}
+  </svg>`;
+}
+function applyTheme(){
+  const t = THEMES[state.season];
+  phone.style.setProperty("--base", t.base);
+  phone.style.setProperty("--accent", t.accent);
+  phone.style.setProperty("--card", t.card);
+  phone.style.setProperty("--text", t.text);
+  phone.style.setProperty("--on", t.on);
+  phone.querySelectorAll("svg.bg").forEach(n=>n.remove());
+  phone.insertAdjacentHTML("afterbegin", bgSvg(t));
+}
+function show(name){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active", s.dataset.s===name));
+  if(name==="home2") renderHome();
+  if(name==="season") renderSeason();
+  if(name==="setting") renderSetting();
+  if(name==="people") renderPeople();
+  if(name==="add") renderAdd();
+  if(name==="home") renderHomeSeasons();
+  applyTheme();
+}
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1600); }
+function seasonOpts(){ return Object.keys(THEMES).map(k=>`<span class="opt ${state.season===k?"on":""}" data-season="${k}">${k}</span>`).join(""); }
+function renderHomeSeasons(){ $("#homeSeasons").innerHTML = seasonOpts(); }
+function renderSeason(){ $("#seasonPick").innerHTML = seasonOpts(); }
+function renderSetting(){
+  $("#settingOpts").innerHTML = Object.keys(ages).map(s=>`<span class="opt ${state.setting===s?"on":""}" data-setting="${s}">${s}</span>`).join("");
+  $("#ageOpts").innerHTML = ages[state.setting].map(a=>`<span class="opt ${state.age===a?"on":""}" data-age="${a}">${a}</span>`).join("");
+}
+function renderPeople(){
+  $("#peopleList").innerHTML = people.map(p=>`<div class="card">${p.n}</div>`).join("")
+    + `<span class="opt dash" data-addperson>+ Legg til person</span>`;
+}
+function renderHome(){
+  $("#pillTitle").textContent = `${state.season} ${state.setting}`;
+  $("#sub2").textContent = `${state.age} · ${state.person}`;
+  const done = state.items.filter(i=>i.d).length;
+  $("#tileCount").textContent = `${done}/${state.items.length}`;
+  $("#checkList").innerHTML = state.items.map((i,idx)=>`<div class="li ${i.d?"done":""}" data-toggle="${idx}"><span class="dot ${i.d?"on":""}"></span><span class="t">${i.n}</span></div>`).join("");
+}
+function renderAdd(){
+  $("#photo").className = "photo" + (state.photo?" taken":"");
+  $("#photo").textContent = state.photo ? "Bilde tatt · klær" : "Trykk for å ta bilde av klærne";
+  $("#addPeople").innerHTML = people.map(p=>`<span class="opt ${state.person===p.n?"on":""}" data-person="${p.n}">${p.n}</span>`).join("");
+}
+
+phone.addEventListener("click", e=>{
+  const t = e.target;
+  const go = t.closest("[data-go]");
+  if(go){ show(go.dataset.go); return; }
+  const season = t.closest("[data-season]");
+  if(season){ state.season = season.dataset.season; applyTheme(); renderHomeSeasons(); renderSeason(); return; }
+  const setting = t.closest("[data-setting]");
+  if(setting){ state.setting = setting.dataset.setting; state.age = ages[state.setting][0]; renderSetting(); return; }
+  const age = t.closest("[data-age]");
+  if(age){ state.age = age.dataset.age; renderSetting(); return; }
+  if(t.closest("[data-addperson]")){ toast("Maks seks personer. Bruk kallenavn."); return; }
+  const toggle = t.closest("[data-toggle]");
+  if(toggle){ const i = state.items[+toggle.dataset.toggle]; i.d = !i.d; renderHome(); return; }
+  const person = t.closest("[data-person]");
+  if(person){ state.person = person.dataset.person; renderAdd(); return; }
+  if(t.closest("#photo")){ state.photo = true; renderAdd(); toast("Bilde lagt til. Velg hvem klærne er for."); return; }
+  if(t.closest("#saveBtn")){
+    if(!state.photo){ toast("Ta et bilde først."); return; }
+    state.items.push({n:"Ny vinterdel", d:true});
+    state.photo = false;
+    $("#savedSub").textContent = `Lagret for ${state.person}. Alt er på denne enheten.`;
+    show("saved"); return;
+  }
+});
+applyTheme(); renderHomeSeasons();
+show("home");
+</script>
+</body>
+</html>

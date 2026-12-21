@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skifteboksen – organisk sesongtema</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px 24px;font-family:"Helvetica Neue",Arial,sans-serif;background:#EFEBE4;color:#222}
+h1{font-size:22px;margin:0 0 6px;font-family:Georgia,serif}
+p.lead{margin:0 0 28px;font-size:14px;color:#5B5B5B}
+.grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.lbl{text-align:center;font-size:13px;font-weight:700;margin-top:10px;color:#5B5B5B;text-transform:uppercase;letter-spacing:.06em}
+.phone{position:relative;width:390px;height:844px;border-radius:26px;overflow:hidden;border:6px solid #CFC8BC;display:flex;flex-direction:column;padding:40px 22px 24px}
+.phone svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.content{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.lang{display:inline-flex;border-radius:999px;overflow:hidden;font-size:12px;background:#FFFFFF}
+.lang span{padding:4px 10px}
+.lang .on{background:var(--accent);color:#FFFFFF}
+.pill{align-self:center;border-radius:999px;padding:10px 22px;font-family:Georgia,serif;font-weight:700;font-size:17px;background:var(--card);color:var(--text);margin-top:26px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;background:var(--card);border-radius:22px;overflow:hidden}
+.tile{padding:18px 14px;font-size:15px;color:var(--text);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;justify-content:center}
+.tile+.tile{border-left:1.5px solid var(--accent)}
+.tile.on{background:var(--accent);color:#FFFFFF}
+.tile .mark{font-size:20px;font-weight:700}
+.tile.on .mark{color:#FFFFFF}
+.list{margin-top:14px;background:var(--card);border-radius:22px;padding:4px 4px}
+.li{display:flex;gap:12px;align-items:center;padding:12px 12px;font-size:15px;color:var(--text);border-bottom:1px solid rgba(0,0,0,.08)}
+.li:last-child{border-bottom:0}
+.li .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);flex:none;display:flex;align-items:center;justify-content:center}
+.li .dot.on{background:var(--accent)}
+.li.done span{text-decoration:line-through;opacity:.6}
+.cta{margin-top:auto;align-self:center;border-radius:999px;padding:14px 26px;background:var(--accent);color:#FFFFFF;font-family:Georgia,serif;font-weight:700;font-size:16px}
+.sub{font-size:13px;color:var(--text);opacity:.9;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<h1>Skifteboksen – organisk sesongtema</h1>
+<p class="lead">Samme stil som referansen: myke, lagdelte former i solid toner, serif-overskrift, runde kort og en pill-knapp. Hver sesong har sin egen farge og sitt eget motiv.</p>
+<div class="grid" id="grid"></div>
+<script>
+const themes = {
+  "Vinter": {
+    base:"#9CC7DB", b1:"#BBDAE7", b2:"#6FA6C4", card:"#F5F9FB", text:"#1C3442", accent:"#2D6E95",
+    motif:`<g fill="none" stroke="#F5F9FB" stroke-width="2" stroke-linecap="round"><path d="M300 100V130M288 108L312 122M288 122L312 108"/><path d="M60 620V648M48 628L72 642M48 642L72 628"/><path d="M330 560V584M320 566L340 578M320 578L340 566"/></g>`
+  },
+  "Vår": {
+    base:"#B5DB9C", b1:"#CDE8B8", b2:"#86BF6E", card:"#FAFCF4", text:"#22391C", accent:"#3F7A35",
+    motif:`<g fill="#F5C9D6"><circle cx="300" cy="104" r="12"/><circle cx="314" cy="118" r="7"/></g><g fill="#3F7A35"><path d="M70 640C60 618 74 602 90 606C96 622 86 636 70 640Z"/><path d="M84 646C100 634 118 640 120 656C106 664 90 660 84 646Z"/></g>`
+  },
+  "Sommer": {
+    base:"#F6CD7A", b1:"#FBE0A4", b2:"#EFA446", card:"#FFF9EC", text:"#3A2A10", accent:"#D9731F",
+    motif:`<circle cx="308" cy="98" r="22" fill="#FFF0C2"/><g stroke="#FFF0C2" stroke-width="3" stroke-linecap="round"><path d="M308 60V68M308 128V136M270 98H278M338 98H346"/></g>`
+  },
+  "Høst": {
+    base:"#E8A086", b1:"#F3BDA5", b2:"#D36A4B", card:"#FBF1EA", text:"#3B1D14", accent:"#9A3F26",
+    motif:`<g fill="#F0B65B"><path d="M300 90C286 80 290 62 306 60C312 76 310 86 300 90Z"/><path d="M60 620C46 610 50 594 64 592C70 606 68 616 60 620Z"/></g>`
+  }
+};
+const blobs = (t)=>`<svg class="bg" viewBox="0 0 390 844" preserveAspectRatio="none">
+  <rect width="390" height="844" fill="${t.base}"/>
+  <path d="M0 0H390V170C340 120 300 150 250 130C200 110 170 60 110 70C60 78 30 110 0 100Z" fill="${t.b1}"/>
+  <path d="M0 560C60 520 100 560 150 590C200 620 220 580 260 600C300 620 340 600 390 580V844H0Z" fill="${t.b1}"/>
+  <path d="M0 640C40 610 80 650 120 690C160 730 220 700 260 730C300 760 350 750 390 740V844H0Z" fill="${t.b2}" opacity="1"/>
+  <circle cx="158" cy="132" r="8" fill="${t.b2}"/><circle cx="196" cy="168" r="14" fill="${t.b2}"/><circle cx="36" cy="200" r="7" fill="${t.b2}"/>
+  <circle cx="352" cy="640" r="12" fill="${t.b1}"/>
+  ${t.motif}
+</svg>`;
+const screen = (name,t)=>`
+<div class="phone" style="--accent:${t.accent};--card:${t.card};--text:${t.text}">
+  ${blobs(t)}
+  <div class="content">
+    <div class="top"><span>Skifteboksen</span><span class="lang"><span class="on">Norsk</span><span>English</span></span></div>
+    <div class="pill">Hva trenger barnet?</div>
+    <div class="sub">Barnehage 3–6 år · ${name}</div>
+    <div class="tiles">
+      <div class="tile on"><span class="mark">2/4</span>Klart</div>
+      <div class="tile"><span class="mark">Med</span>Hele listen</div>
+    </div>
+    <div class="list">
+      <div class="li done"><span class="dot on"></span><span>Varme sokker</span></div>
+      <div class="li done"><span class="dot on"></span><span>Vinterjakke</span></div>
+      <div class="li"><span class="dot"></span><span>Vinterlue</span></div>
+      <div class="li"><span class="dot"></span><span>Votter</span></div>
+    </div>
+    <div class="cta">Legg til klær</div>
+  </div>
+</div>`;
+const grid = document.getElementById('grid');
+grid.innerHTML = Object.entries(themes).map(([name,t])=>`<div>${screen(name,t)}<div class="lbl">${name}</div></div>`).join('');
+</script>
+</body>
+</html>
