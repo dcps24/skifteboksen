@@ -1,9 +1,19 @@
 // Skifteboksen – legg til klær. All data stays on this device (localStorage). No server calls.
 (function () {
   var KEY = "skifteboksen.v1";
+  // Sports clothes differ by climate and season. Each entry lists the seasons it is usually needed.
+  var SPORTS = [
+    { n: "Ski og langrenn", s: "vinter", en: "winter", seasons: ["winter"] },
+    { n: "Skøyter", s: "vinter", en: "winter", seasons: ["winter"] },
+    { n: "Svømmeutstyr", s: "hele året", en: "all year", seasons: ["winter", "spring", "summer", "autumn"] },
+    { n: "Løpesko", s: "hele året", en: "all year", seasons: ["winter", "spring", "summer", "autumn"] },
+    { n: "Sykkelklær", s: "vår og sommer", en: "spring and summer", seasons: ["spring", "summer"] },
+    { n: "Fotballdrakt", s: "vår og sommer", en: "spring and summer", seasons: ["spring", "summer"] },
+    { n: "Regnklær til sport", s: "vår og høst", en: "spring and autumn", seasons: ["spring", "autumn"] }
+  ];
   var DEFAULT = {
     people: ["Barn 1", "Barn 2", "Mamma"],
-    categories: ["Vinterjakke", "Svømmeutstyr", "Vanter", "Støvler"],
+    categories: ["Vinterjakke", "Vanter", "Støvler"],
     items: []
   };
 
@@ -15,6 +25,7 @@
       data.people = data.people || DEFAULT.people.slice();
       data.categories = data.categories || DEFAULT.categories.slice();
       data.items = data.items || [];
+      if (!data.sports) data.sports = SPORTS.map(function (x) { return x.n; });
       return data;
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT));
@@ -26,6 +37,10 @@
   }
 
   var data = load();
+  if (!data.sports) data.sports = SPORTS.map(function (x) { return x.n; });
+  function sportInfo(name) {
+    return SPORTS.filter(function (x) { return x.n === name; })[0] || null;
+  }
   var sel = { person: data.people[0], cat: data.categories[0] };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -59,6 +74,17 @@
     box.appendChild(add);
   }
 
+  function renderSports() {
+    var box = $("sports");
+    box.innerHTML = "";
+    data.sports.forEach(function (name) {
+      var info = sportInfo(name);
+      var en = document.documentElement.classList.contains("en");
+      var label = name + (info ? " · " + (en ? info.en : info.s) : "");
+      box.appendChild(chip(label, sel.cat === name, { key: "cat", value: name }));
+    });
+  }
+
   function toast(msg) {
     var t = $("toast");
     t.textContent = msg;
@@ -84,7 +110,8 @@
   }
 
   function saveItem() {
-    var item = { n: sel.cat, cat: sel.cat, p: sel.person, d: false, at: new Date().toISOString() };
+    var info = sportInfo(sel.cat);
+    var item = { n: sel.cat, cat: sel.cat, p: sel.person, d: false, sport: !!info, seasons: info ? info.seasons : null, at: new Date().toISOString() };
     data.items.push(item);
     if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
     toast(document.documentElement.classList.contains("en") ? "Saved to " + sel.person : "Lagret for " + sel.person);
@@ -98,7 +125,11 @@
   $("cats").addEventListener("click", function (e) {
     if (e.target.id === "openNew") { $("newcat").classList.add("open"); $("newcatName").focus(); return; }
     var b = e.target.closest("[data-cat]"); if (!b) return;
-    sel.cat = b.dataset.cat; renderCats();
+    sel.cat = b.dataset.cat; renderCats(); renderSports();
+  });
+  $("sports").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    sel.cat = b.dataset.cat; renderCats(); renderSports();
   });
   $("newcatSave").addEventListener("click", addCategory);
   $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
@@ -113,10 +144,11 @@
       document.documentElement.classList.toggle("en", en);
       document.documentElement.lang = en ? "en" : "nb";
       document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      renderCats();
+      renderCats(); renderSports();
     });
   });
 
   renderPeople();
   renderCats();
+  renderSports();
 })();
