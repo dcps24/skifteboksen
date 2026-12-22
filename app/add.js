@@ -120,7 +120,7 @@
   // Events
   $("people").addEventListener("click", function (e) {
     var b = e.target.closest("[data-person]"); if (!b) return;
-    sel.person = b.dataset.person; renderPeople();
+    sel.person = b.dataset.person; renderPeople(); if (typeof renderTemplates === "function") renderTemplates();
   });
   $("cats").addEventListener("click", function (e) {
     if (e.target.id === "openNew") { $("newcat").classList.add("open"); $("newcatName").focus(); return; }
@@ -147,7 +147,53 @@
     });
   });
 
+
+  // Templates: one list for children and adults. Applying a template adds its items for the chosen nickname.
+  var TEMPLATES = [
+    { id: "vinter", no: "Vinter", en: "Winter", items: ["Vinterjakke", "Vinterbukse", "Lue", "Votter", "Ullundertøy", "Varme sokker", "Vinterstøvler"] },
+    { id: "var", no: "Vår", en: "Spring", items: ["Regnjakke", "Lette bukser", "Gensere", "Regnstøvler"] },
+    { id: "sommer", no: "Sommer", en: "Summer", items: ["Shorts", "T-skjorter", "Solhatt", "Solbriller", "Badetøy", "Sandaler"] },
+    { id: "host", no: "Høst", en: "Autumn", items: ["Høstjakke", "Regntøy", "Gensere", "Joggesko"] },
+    { id: "sport", no: "Sport", en: "Sport", items: ["Ski og langrenn", "Skøyter", "Svømmeutstyr", "Løpesko", "Sykkelklær", "Fotballdrakt", "Regnklær til sport"] }
+  ];
+  var selTpl = TEMPLATES[0].id;
+
+  function isEn() { return document.documentElement.classList.contains("en"); }
+
+  function renderTemplates() {
+    var box = $("tpls");
+    box.innerHTML = "";
+    TEMPLATES.forEach(function (t) {
+      box.appendChild(chip(isEn() ? t.en : t.no, selTpl === t.id, { key: "tpl", value: t.id }));
+    });
+    var t = TEMPLATES.filter(function (x) { return x.id === selTpl; })[0];
+    $("tplPreview").textContent = (isEn() ? "Adds: " : "Legger til: ") + t.items.join(", ") + (isEn() ? " — for " : " — for ") + sel.person + ".";
+    $("applyTplNo").textContent = "Legg til malen for " + sel.person;
+    $("applyTplEn").textContent = "Add template for " + sel.person;
+  }
+
+  function applyTemplate() {
+    var t = TEMPLATES.filter(function (x) { return x.id === selTpl; })[0];
+    var added = 0;
+    t.items.forEach(function (name) {
+      var exists = data.items.some(function (i) { return i.p === sel.person && i.n === name; });
+      if (exists) return;
+      var info = sportInfo(name);
+      data.items.push({ n: name, cat: name, p: sel.person, d: false, sport: !!info, seasons: info ? info.seasons : [t.id], template: t.id, at: new Date().toISOString() });
+      added++;
+    });
+    if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
+    toast(isEn() ? added + " items added for " + sel.person : added + " klær lagt til for " + sel.person);
+  }
+
+  $("tpls").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tpl]"); if (!b) return;
+    selTpl = b.dataset.tpl; renderTemplates();
+  });
+  $("applyTpl").addEventListener("click", applyTemplate);
+
   renderPeople();
   renderCats();
   renderSports();
+  renderTemplates();
 })();
