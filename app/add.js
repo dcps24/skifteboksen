@@ -134,7 +134,6 @@
   $("newcatSave").addEventListener("click", addCategory);
   $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
   $("save").addEventListener("click", saveItem);
-  $("cancel").addEventListener("click", function () { history.length > 1 ? history.back() : (location.href = "/"); });
   $("snap").addEventListener("click", function () { toast(document.documentElement.classList.contains("en") ? "Camera opens here" : "Kameraet åpnes her"); });
 
   // Language switch (same markup as the website)
