@@ -1,0 +1,154 @@
+// Skifteboksen – legg til klær. All data stays on this device (localStorage). No server calls.
+(function () {
+  var KEY = "skifteboksen.v1";
+  // Sports clothes differ by climate and season. Each entry lists the seasons it is usually needed.
+  var SPORTS = [
+    { n: "Ski og langrenn", s: "vinter", en: "winter", seasons: ["winter"] },
+    { n: "Skøyter", s: "vinter", en: "winter", seasons: ["winter"] },
+    { n: "Svømmeutstyr", s: "hele året", en: "all year", seasons: ["winter", "spring", "summer", "autumn"] },
+    { n: "Løpesko", s: "hele året", en: "all year", seasons: ["winter", "spring", "summer", "autumn"] },
+    { n: "Sykkelklær", s: "vår og sommer", en: "spring and summer", seasons: ["spring", "summer"] },
+    { n: "Fotballdrakt", s: "vår og sommer", en: "spring and summer", seasons: ["spring", "summer"] },
+    { n: "Regnklær til sport", s: "vår og høst", en: "spring and autumn", seasons: ["spring", "autumn"] }
+  ];
+  var DEFAULT = {
+    people: ["Barn 1", "Barn 2", "Mamma"],
+    categories: ["Vinterjakke", "Vanter", "Støvler"],
+    items: []
+  };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT));
+      var data = JSON.parse(raw);
+      data.people = data.people || DEFAULT.people.slice();
+      data.categories = data.categories || DEFAULT.categories.slice();
+      data.items = data.items || [];
+      if (!data.sports) data.sports = SPORTS.map(function (x) { return x.n; });
+      return data;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT));
+    }
+  }
+  function save(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+    catch (e) { return false; }
+  }
+
+  var data = load();
+  if (!data.sports) data.sports = SPORTS.map(function (x) { return x.n; });
+  function sportInfo(name) {
+    return SPORTS.filter(function (x) { return x.n === name; })[0] || null;
+  }
+  var sel = { person: data.people[0], cat: data.categories[0] };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function chip(label, on, attr) {
+    var b = document.createElement("button");
+    b.className = "chip" + (on ? " on" : "");
+    b.textContent = label;
+    b.dataset[attr.key] = attr.value;
+    return b;
+  }
+
+  function renderPeople() {
+    var box = $("people");
+    box.innerHTML = "";
+    data.people.forEach(function (p) {
+      box.appendChild(chip(p, sel.person === p, { key: "person", value: p }));
+    });
+  }
+
+  function renderCats() {
+    var box = $("cats");
+    box.innerHTML = "";
+    data.categories.forEach(function (c) {
+      box.appendChild(chip(c, sel.cat === c, { key: "cat", value: c }));
+    });
+    var add = document.createElement("button");
+    add.className = "chip dash";
+    add.id = "openNew";
+    add.textContent = document.documentElement.classList.contains("en") ? "+ New category" : "+ Ny kategori";
+    box.appendChild(add);
+  }
+
+  function renderSports() {
+    var box = $("sports");
+    box.innerHTML = "";
+    data.sports.forEach(function (name) {
+      var info = sportInfo(name);
+      var en = document.documentElement.classList.contains("en");
+      var label = name + (info ? " · " + (en ? info.en : info.s) : "");
+      box.appendChild(chip(label, sel.cat === name, { key: "cat", value: name }));
+    });
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  // Custom categories are device-wide, not per child (as agreed).
+  function addCategory() {
+    var name = $("newcatName").value.trim();
+    if (!name) { $("err").textContent = document.documentElement.classList.contains("en") ? "Write a name for the category." : "Skriv et navn på kategorien."; return; }
+    var exists = data.categories.some(function (c) { return c.toLowerCase() === name.toLowerCase(); });
+    if (exists) { $("err").textContent = document.documentElement.classList.contains("en") ? "That category already exists." : "Den kategorien finnes allerede."; return; }
+    data.categories.push(name);
+    sel.cat = name;
+    if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
+    $("newcatName").value = "";
+    $("newcat").classList.remove("open");
+    $("err").textContent = "";
+    renderCats();
+    toast(document.documentElement.classList.contains("en") ? "Category saved" : "Kategori lagret");
+  }
+
+  function saveItem() {
+    var info = sportInfo(sel.cat);
+    var item = { n: sel.cat, cat: sel.cat, p: sel.person, d: false, sport: !!info, seasons: info ? info.seasons : null, at: new Date().toISOString() };
+    data.items.push(item);
+    if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
+    toast(document.documentElement.classList.contains("en") ? "Saved to " + sel.person : "Lagret for " + sel.person);
+  }
+
+  // Events
+  $("people").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-person]"); if (!b) return;
+    sel.person = b.dataset.person; renderPeople();
+  });
+  $("cats").addEventListener("click", function (e) {
+    if (e.target.id === "openNew") { $("newcat").classList.add("open"); $("newcatName").focus(); return; }
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    sel.cat = b.dataset.cat; renderCats(); renderSports();
+  });
+  $("sports").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    sel.cat = b.dataset.cat; renderCats(); renderSports();
+  });
+  $("newcatSave").addEventListener("click", addCategory);
+  $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
+  $("save").addEventListener("click", saveItem);
+  $("cancel").addEventListener("click", function () { history.length > 1 ? history.back() : (location.href = "/"); });
+  $("snap").addEventListener("click", function () { toast(document.documentElement.classList.contains("en") ? "Camera opens here" : "Kameraet åpnes her"); });
+
+  // Language switch (same markup as the website)
+  document.querySelectorAll(".langsw button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var en = b.dataset.lang === "en";
+      document.documentElement.classList.toggle("en", en);
+      document.documentElement.lang = en ? "en" : "nb";
+      document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      renderCats(); renderSports();
+    });
+  });
+
+  renderPeople();
+  renderCats();
+  renderSports();
+})();

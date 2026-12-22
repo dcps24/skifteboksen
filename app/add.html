@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – legg til klær</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#F7F2FA;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--card:#FFFFFF;--line:#E2D6EE}
+body{margin:0;font-family:"Helvetica Neue",Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:18px 18px 28px}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+h1{font-family:Georgia,serif;font-size:26px;margin:6px 0 4px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 14px}
+.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 8px}
+.photo{height:170px;border-radius:24px;background:var(--pink);border:2px dashed var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Georgia,serif;font-weight:700;padding:12px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--lilac);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+.chip.on{background:var(--plum);color:#fff}
+.chip.dash{background:transparent;border:2px dashed var(--ink)}
+.newcat{display:none;gap:8px;margin-top:10px}
+.newcat.open{display:flex}
+.newcat input,.field{flex:1;min-height:48px;border:2px solid var(--plum);border-radius:999px;padding:0 16px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.btn{min-height:52px;border-radius:999px;border:0;background:var(--plum);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:17px;cursor:pointer;padding:0 22px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:13px;line-height:1.45;background:var(--pink);color:var(--ink);border-radius:16px;padding:12px 14px;margin:16px 0}
+.actions{margin-top:auto;display:flex;gap:10px;padding-top:14px}
+.actions .btn{flex:1}
+.err{color:#8A2D2D;font-size:13px;min-height:18px;margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.langsw{display:inline-flex;border-radius:999px;overflow:hidden;background:var(--card);border:1px solid var(--line);font-size:13px}
+.langsw button{padding:6px 12px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.langsw button.on{background:var(--plum);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<div class="top">
+  <span style="font-family:Georgia,serif;font-weight:700">Skifteboksen</span>
+  <span class="langsw"><button class="on" data-lang="no">Norsk</button><button data-lang="en">English</button></span>
+</div>
+
+<h1><span class="no">Legg til klær</span><span class="en">Add clothes</span></h1>
+
+<div class="photo" id="snap" role="button" tabindex="0"><span class="no">Trykk for å ta bilde av klærne, ikke av barna</span><span class="en">Tap to photograph the clothes, not the children</span></div>
+
+<div class="label"><span class="no">Hvem er dette for?</span><span class="en">Who is this for?</span></div>
+<div class="chips" id="people"></div>
+
+<div class="label"><span class="no">Kategori</span><span class="en">Category</span></div>
+<div class="chips" id="cats"></div>
+<div class="label"><span class="no">Sportsklær</span><span class="en">Sports clothes</span></div>
+<div class="chips" id="sports"></div>
+<div class="newcat" id="newcat">
+  <input id="newcatName" maxlength="30" aria-label="Ny kategori">
+  <button class="btn" id="newcatSave" style="min-height:48px;padding:0 16px">OK</button>
+</div>
+<div class="err" id="err"></div>
+
+<div class="note">
+  <span class="no">Bruk bare kallenavn. Ikke skriv fulle navn, fødselsdato, skole eller helseopplysninger. Alt lagres på denne enheten.</span>
+  <span class="en">Use nicknames only. Do not write full names, birth dates, school or health details. Everything stays on this device.</span>
+</div>
+
+<div class="actions">
+  <button class="btn ghost" id="cancel"><span class="no">Avbryt</span><span class="en">Cancel</span></button>
+  <button class="btn" id="save"><span class="no">Lagre</span><span class="en">Save</span></button>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="add.js"></script>
+</body>
+</html>
