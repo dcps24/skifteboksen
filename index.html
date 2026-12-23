@@ -79,7 +79,10 @@ footer a{color:var(--ink);text-decoration:none;margin-right:14px}
   section{padding:50px 5vw}
   footer{padding:32px 5vw}
   .cards,.features{grid-template-columns:1fr}
-  nav a{display:none}
+  nav{width:100%;overflow-x:auto;white-space:nowrap;gap:16px;padding-bottom:4px;scrollbar-width:none;justify-content:space-between}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:15px;flex:none}
+  nav .btn-small{padding:8px 14px;font-size:14px}
 }
 </style>
 </head>
@@ -89,15 +92,15 @@ footer a{color:var(--ink);text-decoration:none;margin-right:14px}
   <span class="brand">Skifteboksen <small><span class="no">Uttales SHIF-tuh-bok-sen</span><span class="en">Pronounce: SHIF-tuh-bok-sen</span></small></span>
   <nav>
     <a href="#funksjoner"><span class="no">Funksjoner</span><span class="en">Features</span></a>
-    <a href="#for-deg"><span class="no">Laget av foreldre</span><span class="en">Made by parents</span></a>
+    <a href="#for-deg"><span class="no">Foreldre</span><span class="en">Parents</span></a>
     <a href="#prov-paa"><span class="no">Prøv på</span><span class="en">Try on</span></a>
     <a href="#priser"><span class="no">Priser</span><span class="en">Pricing</span></a>
     <a href="#personvern"><span class="no">Personvern</span><span class="en">Privacy</span></a>
     <a class="btn-small" href="#last-ned"><span class="no">Last ned appen</span><span class="en">Get the app</span></a>
-    <span class="langs" role="group" aria-label="Språk / Language">
-      <button type="button" data-lang="no" class="on">Norsk</button><button type="button" data-lang="en">English</button>
-    </span>
   </nav>
+  <span class="langs" role="group" aria-label="Språk / Language">
+    <button type="button" data-lang="no" class="on">Norsk</button><button type="button" data-lang="en">English</button>
+  </span>
 </header>
 
 <div class="hero">
