@@ -2,12 +2,12 @@
   var KEY = "skifteboksen.v1", MIN = 2, SPARE = "Skifteklær";
   var NEXT = [];
   var CATS = [
-    { no: "Jakker", en: "Jackets", icon: '<path d="M8 3 L4 6 L5 11 L7 10 L7 21 H17 L17 10 L19 11 L20 6 L16 3 Q12 6 8 3Z"/>' },
-    { no: "Bukser", en: "Trousers", icon: '<path d="M7 3 H17 L16 21 H13 L12 10 L11 21 H8 Z"/>' },
-    { no: "Ullundertøy", en: "Base layers", icon: '<path d="M9 3 L3 6 L5 10 L7 9 L7 21 H17 L17 9 L19 10 L21 6 L15 3 Q12 5 9 3Z"/>' },
-    { no: "Regntøy", en: "Rainwear", icon: '<path d="M3 12 Q12 2 21 12 Z M12 12 V19 Q12 21 10 20"/>' },
-    { no: "Sko", en: "Shoes", icon: '<path d="M3 16 Q6 12 9 14 L13 16 H21 V19 H3 Z"/>' },
-    { no: "Lue og votter", en: "Hats & gloves", icon: '<path d="M5 14 Q5 4 12 4 Q19 4 19 14 Z M4 14 H20 V17 H4 Z"/>' }
+    { no: "Jakker", en: "Jackets", icon: '<path d="M8.5 3.5 L4 6 L2.8 10.2 L5.5 11 V20.5 H18.5 V11 L21.2 10.2 L20 6 L15.5 3.5"/><path d="M8.5 3.5 Q12 7.8 15.5 3.5"/><path d="M12 8 V20.5"/>' },
+    { no: "Bukser", en: "Trousers", icon: '<path d="M5.5 3.5 H18.5 L19.5 6 L17.5 20.5 H13.2 L12 10.5 L10.8 20.5 H6.5 L4.5 6 Z"/>' },
+    { no: "Ullundertøy", en: "Base layers", icon: '<path d="M10 4.5 a2 2 0 0 1 4 0 V14 a4 4 0 1 1 -4 0 Z"/><path d="M12 9.5 V17"/><path d="M17 6.5 h2.5 M17 9.5 h2.5"/>' },
+    { no: "Regntøy", en: "Rainwear", icon: '<path d="M3 12.5 a9 9 0 0 1 18 0 Z"/><path d="M12 12.5 V19 a2 2 0 0 1 -4 0"/>' },
+    { no: "Sko", en: "Shoes", icon: '<path d="M5 3.5 H10.5 V12 L17 14.2 C18.4 14.7 19.5 15.7 19.5 17.1 V19 H5 Z"/>' },
+    { no: "Lue og votter", en: "Hats & gloves", icon: '<path d="M4.5 14 V11.5 C4.5 7 7.8 4 12 4 S19.5 7 19.5 11.5 V14"/><rect x="4.5" y="14" width="15" height="3.5" rx="1.2"/>' }
   ];
   function isEn() { return document.documentElement.classList.contains("en"); }
   function t(no, en) { return isEn() ? en : no; }
