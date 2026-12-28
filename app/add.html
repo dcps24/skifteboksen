@@ -124,7 +124,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <body>
 
 <header class="topbar">
-  <a href="/" class="home">&larr; Skifteboksen</a>
+  <a href="../" class="home" data-go="home">&larr; Skifteboksen</a>
   <span class="langsw" role="group" aria-label="Språk / Language">
     <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
     <button data-lang="en" aria-pressed="false">English</button>
@@ -132,7 +132,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 </header>
 
 <h1><span class="no">Legg til klær</span><span class="en">Add clothes</span></h1>
-<p class="lead"><a href="status.html"><span class="no">Se hva som mangler til neste sesong</span><span class="en">See what is missing for next season</span></a></p>
+<p class="lead"><a href="status.html" data-go="next"><span class="no">Se hva som mangler til neste sesong</span><span class="en">See what is missing for next season</span></a></p>
 
 <button class="photo" id="snap" type="button">
   <span class="photo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg></span>
@@ -188,11 +188,23 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <div class="err" id="err" role="alert"></div>
 
 <nav class="actions" aria-label="Handlinger">
-  <a class="btn ghost" id="cancel" href="/"><span class="no">Avbryt</span><span class="en">Cancel</span></a>
+  <a class="btn ghost" id="cancel" href="../" data-go="home"><span class="no">Avbryt</span><span class="en">Cancel</span></a>
   <button class="btn" id="save" type="button"><span class="no">Lagre</span><span class="en">Save</span></button>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
 <script src="add.js"></script>
+<script>
+// One navigation rule for all app screens: inside the app view, ask the page that holds this screen to switch;
+// opened on its own, follow the link. Home is the site root, one level above /app.
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-go]"); if (!b) return;
+  e.preventDefault();
+  var view = b.getAttribute("data-go");
+  if (window.parent !== window) { window.parent.postMessage({ skifteboksenView: view }, "*"); return; }
+  var map = { home: "../", add: "add.html", next: "status.html" };
+  window.location.href = map[view];
+});
+</script>
 </body>
 </html>

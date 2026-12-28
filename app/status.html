@@ -67,7 +67,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <body>
 
 <header class="topbar">
-  <a href="/" class="home">&larr; Skifteboksen</a>
+  <a href="../" class="home" data-go="home">&larr; Skifteboksen</a>
   <span class="langsw" role="group" aria-label="Språk / Language">
     <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
     <button data-lang="en" aria-pressed="false">English</button>
@@ -83,7 +83,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <div id="empty" class="empty" hidden>
   <span class="no">Ingen klær er lagt til ennå. Legg til klær først, så vises hva som mangler.</span>
   <span class="en">No clothes have been added yet. Add clothes first, and the missing items will show here.</span>
-  <br><a class="btn" href="add.html"><span class="no">Legg til klær</span><span class="en">Add clothes</span></a>
+  <br><a class="btn" href="add.html" data-go="add"><span class="no">Legg til klær</span><span class="en">Add clothes</span></a>
 </div>
 
 <p class="note">
@@ -92,5 +92,17 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 </p>
 
 <script src="status.js"></script>
+<script>
+// One navigation rule for all app screens: inside the app view, ask the page that holds this screen to switch;
+// opened on its own, follow the link. Home is the site root, one level above /app.
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-go]"); if (!b) return;
+  e.preventDefault();
+  var view = b.getAttribute("data-go");
+  if (window.parent !== window) { window.parent.postMessage({ skifteboksenView: view }, "*"); return; }
+  var map = { home: "../", add: "add.html", next: "status.html" };
+  window.location.href = map[view];
+});
+</script>
 </body>
 </html>
