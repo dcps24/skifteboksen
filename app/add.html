@@ -120,6 +120,12 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7A4FA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skifteboksen">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body>
 
@@ -196,17 +202,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <div class="toast" id="toast" role="status"></div>
 <script src="season-config.js"></script>
 <script src="add.js"></script>
-<script>
-// One navigation rule for all app screens: inside the app view, ask the page that holds this screen to switch;
-// opened on its own, follow the link. Home is the site root, one level above /app.
-document.addEventListener("click", function (e) {
-  var b = e.target.closest("[data-go]"); if (!b) return;
-  e.preventDefault();
-  var view = b.getAttribute("data-go");
-  if (window.parent !== window) { window.parent.postMessage({ skifteboksenView: view }, "*"); return; }
-  var map = { home: "../", add: "add.html", next: "status.html" };
-  window.location.href = map[view];
-});
-</script>
+<script src="add-nav.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
