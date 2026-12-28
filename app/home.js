@@ -63,10 +63,26 @@
       var row = el("div", "item");
       var left = el("div"); left.appendChild(el("div", "t", r.n)); left.appendChild(el("div", "s", r.p));
       row.appendChild(left);
-      row.appendChild(el("span", "miss", t("Mangler " + r.m, "Missing " + r.m)));
+      var side = el("div", "side");
+      side.appendChild(el("span", "miss", t("Mangler " + r.m, "Missing " + r.m)));
+      var plus = el("button", "plus1", "+1");
+      plus.type = "button";
+      plus.setAttribute("aria-label", t("Legg til ett " + r.n + " for " + r.p, "Add one " + r.n + " for " + r.p));
+      plus.addEventListener("click", function () { addOne(r.p, r.n); });
+      side.appendChild(plus);
+      row.appendChild(side);
       list.appendChild(row);
     });
     box.appendChild(list);
+  }
+
+  // One tap adds a single item for that child, so a missing item can be filled without the full form.
+  function addOne(person, name) {
+    var data = load() || { people: [], categories: [], items: [], sports: [] };
+    data.items = data.items || [];
+    data.items.push({ n: name, cat: name, p: person, d: false, sport: false, seasons: null, at: new Date().toISOString() });
+    SKIFT.save(data);
+    refresh();
   }
 
   function refresh() {
