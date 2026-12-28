@@ -95,7 +95,9 @@
         if (!people.length) pills.appendChild(el("span", "pill", isEn() ? "Add a child first" : "Legg til et barn først"));
         people.forEach(function (p) {
           var have = haveCount(data || { people: [], items: [] }, p, name);
-          pills.appendChild(el("span", "pill" + (have >= MIN ? " ok" : "") + (s.key === nextKey ? " next" : ""), p + " " + Math.min(have, MIN) + "/" + MIN));
+          var left = Math.max(0, MIN - have);
+          var label = have >= MIN ? p + " ✓" : p + " · " + (isEn() ? "missing " : "mangler ") + left;
+          pills.appendChild(el("span", "pill" + (have >= MIN ? " ok" : "") + (s.key === nextKey ? " next" : ""), label));
         });
         row.appendChild(pills);
         blk.appendChild(row);
