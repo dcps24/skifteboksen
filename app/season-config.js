@@ -52,5 +52,63 @@
   }
   applyPrefs(document);
   window.addEventListener("message", function (e) { if (e.data && e.data.refresh) applyPrefs(document); });
-  window.SKIFT = { KEY: KEY, defaults: defaults, load: load, cfg: cfg, save: save, templates: templates, prefs: prefs, applyPrefs: applyPrefs };
+
+  // ---- Export and import ----
+  // The file is a zip with one JSON file inside. Sharing uses the phone's own share sheet when it exists
+  // (iCloud Drive or Files on iPhone, Files, Google Drive or Downloads on Android); otherwise it downloads.
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function exportName() { var d = new Date(); return "skifteboksen-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".zip"; }
+  function buildZip(d) {
+    var payload = { app: "skifteboksen", format: 1, exportedAt: new Date().toISOString(), data: d };
+    var json = new TextEncoder().encode(JSON.stringify(payload, null, 2));
+    return fflate.zipSync({ "skifteboksen-data.json": json }, { level: 6 });
+  }
+  function saveFile(file) {
+    var url = URL.createObjectURL(file);
+    var a = document.createElement("a");
+    a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    return "downloaded";
+  }
+  function exportData() {
+    var file = new File([buildZip(load() || { people: [], items: [] })], exportName(), { type: "application/zip" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: "Skifteboksen" }).then(function () { return "shared"; }, function (e) {
+        if (e && e.name === "AbortError") return "cancelled";
+        return saveFile(file);
+      });
+    }
+    return Promise.resolve(saveFile(file));
+  }
+  // Reads a zip or a plain JSON file and returns the Skifteboksen data in it, or throws.
+  function readImport(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf), text;
+      if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+        var files = fflate.unzipSync(bytes);
+        var key = Object.keys(files).filter(function (k) { return /\.json$/i.test(k); })[0];
+        if (!key) throw new Error("no-json");
+        text = new TextDecoder().decode(files[key]);
+      } else {
+        text = new TextDecoder().decode(bytes);
+      }
+      var obj = JSON.parse(text);
+      var d = obj && obj.app === "skifteboksen" ? obj.data : obj;
+      if (!d || !Array.isArray(d.people) || !Array.isArray(d.items)) throw new Error("bad-file");
+      return d;
+    });
+  }
+  function importData(file) {
+    return readImport(file).then(function (d) {
+      save(d);
+      return "imported";
+    });
+  }
+  function markStarted() { try { localStorage.setItem("skifteboksen.started", "1"); } catch (e) {} }
+  function started() {
+    try { return !!localStorage.getItem("skifteboksen.started") || !!load(); } catch (e) { return true; }
+  }
+
+  window.SKIFT = { KEY: KEY, defaults: defaults, load: load, cfg: cfg, save: save, templates: templates, prefs: prefs, applyPrefs: applyPrefs, exportData: exportData, importData: importData, markStarted: markStarted, started: started };
 })();

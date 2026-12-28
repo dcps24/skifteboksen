@@ -151,8 +151,23 @@ input[type=time].field{width:auto;min-width:120px}
   </div>
 </div></div>
 
+<h2><span class="no">Data</span><span class="en">Data</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Eksporter klær</span><span class="en">Export clothes</span></div><div class="s"><span class="no">Lagre alt som en zip-fil</span><span class="en">Save everything as a zip file</span></div></div>
+    <button class="btn ghost" id="exportBtn" type="button"><span class="no">Eksporter</span><span class="en">Export</span></button>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Importer klær</span><span class="en">Import clothes</span></div><div class="s"><span class="no">Velg en tidligere eksport. Erstatter data på denne enheten.</span><span class="en">Pick an earlier export. Replaces the data on this device.</span></div></div>
+    <button class="btn ghost" id="importBtn" type="button"><span class="no">Importer</span><span class="en">Import</span></button>
+  </div>
+</div>
+<input type="file" id="importFile" accept=".zip,.json,application/zip,application/json" hidden>
+<p class="hint"><span class="no">Filen lagres der telefonen lar deg velge. På iPhone er det iCloud Drive eller Filer. På Android er det Filer, Google Disk eller Nedlastinger.</span><span class="en">The file is saved wherever your phone lets you choose. On iPhone that is iCloud Drive or Files. On Android it is Files, Google Drive or Downloads.</span></p>
+
 <div class="saved" id="saved" role="status"></div>
 
+<script src="vendor/fflate.js"></script>
 <script src="season-config.js"></script>
 <script src="profile.js"></script>
 <script src="pwa.js"></script>

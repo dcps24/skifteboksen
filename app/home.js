@@ -97,4 +97,40 @@
   });
 
   refresh();
+
+  // ---- First launch: import old data or start new ----
+  function showWelcome() {
+    var wrap = document.createElement("div");
+    wrap.className = "welcome";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "welcome-title");
+    var box = document.createElement("div"); box.className = "box";
+    var title = document.createElement("h2"); title.id = "welcome-title";
+    title.innerHTML = '<span class="no">Velkommen</span><span class="en">Welcome</span>';
+    var text = document.createElement("p");
+    text.innerHTML = '<span class="no">Har du brukt Skifteboksen før? Importer en eksportert fil, eller start med en tom boks.</span><span class="en">Have you used Skifteboksen before? Import an exported file, or start with an empty box.</span>';
+    var imp = document.createElement("button"); imp.className = "primary"; imp.type = "button";
+    imp.innerHTML = '<span class="no">Importer gamle data</span><span class="en">Import old data</span>';
+    var start = document.createElement("button"); start.className = "secondary"; start.type = "button";
+    start.innerHTML = '<span class="no">Start på nytt</span><span class="en">Start new</span>';
+    box.appendChild(title); box.appendChild(text); box.appendChild(imp); box.appendChild(start);
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    var picker = document.createElement("input");
+    picker.type = "file"; picker.accept = ".zip,.json,application/zip,application/json"; picker.hidden = true;
+    wrap.appendChild(picker);
+    imp.addEventListener("click", function () { picker.click(); });
+    start.addEventListener("click", function () { SKIFT.markStarted(); wrap.remove(); });
+    picker.addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      SKIFT.importData(f).then(function () { location.reload(); }, function () {
+        var e = document.createElement("p"); e.style.color = "#8a2b3c";
+        e.innerHTML = '<span class="no">Kunne ikke lese filen. Prøv igjen eller start på nytt.</span><span class="en">Could not read the file. Try again or start new.</span>';
+        box.appendChild(e);
+      });
+    });
+  }
+  if (!SKIFT.started()) showWelcome();
+
 })();
