@@ -115,6 +115,9 @@
   function updateCounter() { $("counter").textContent = $("note").value.length + " / 140"; }
   function isEnNow() { return document.documentElement.classList.contains("en"); }
   function spareDefault() { return isEnNow() ? SPARE_DEFAULT.en : SPARE_DEFAULT.no; }
+  function refreshNewcat() {
+    $("newcatName").placeholder = isEnNow() ? "Name of the category" : "Navn på kategori";
+  }
   function refreshNotePlaceholder() {
     $("note").placeholder = isEnNow() ? "Write a note, for example \"for the winter cabin\"" : "Skriv et notat, for eksempel \"til vinterhytta\"";
   }
@@ -174,7 +177,7 @@
       document.documentElement.classList.toggle("en", en);
       document.documentElement.lang = en ? "en" : "nb";
       document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      renderCats(); renderSports(); renderSpare(); refreshNotePlaceholder();
+      renderCats(); renderSports(); renderSpare(); refreshNotePlaceholder(); refreshNewcat();
       if (sel.cat === SPARE_NAME && !noteTouched) $("note").value = spareDefault(); updateCounter();
     });
   });
@@ -229,5 +232,6 @@
   renderSports();
   renderSpare();
   refreshNotePlaceholder();
+  refreshNewcat();
   renderTemplates();
 })();

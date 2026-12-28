@@ -5,48 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skifteboksen – neste sesong</title>
 <style>
+/* Same tokens as the Add clothes page. Cards 24px, controls 16px, pills only for chips and buttons. */
+:root{
+  --page:#F7F2FA; --card:#FFFFFF; --lilac:#E9DDF5; --pink:#F6DDE6;
+  --plum:#7A4FA3; --ink:#3B2A4F; --muted:#6E5C7E; --line:#E2D6EE;
+  --r-card:24px; --r-control:16px; --gap:24px;
+}
 *{box-sizing:border-box}
-:root{--page:#F7F2FA;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--card:#FFFFFF;--line:#E2D6EE}
-body{margin:0 auto;font-family:"Helvetica Neue",Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;max-width:520px;padding:18px 18px 40px}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0 auto; max-width:520px; min-height:100vh;
+  background:var(--page); color:var(--ink);
+  font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;
+  padding:16px 20px 40px;
+}
 html:not(.en) .en{display:none}
 html.en .no{display:none}
-h1{font-family:Georgia,serif;font-size:26px;margin:14px 0 4px}
-.sub{font-size:14px;color:var(--muted);margin:0 0 14px;line-height:1.45}
-.top{display:flex;justify-content:space-between;align-items:center}
-.home{font-family:Georgia,serif;font-weight:700;color:var(--ink);text-decoration:none}
-.langsw{display:inline-flex;border-radius:999px;overflow:hidden;background:var(--card);border:1px solid var(--line);font-size:13px}
-.langsw button{padding:6px 12px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--plum); outline-offset:2px}
+
+/* Header: identical to the Add clothes page */
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.home{font:700 17px/1 Georgia,serif;color:var(--ink);text-decoration:none;padding:12px 0}
+.langsw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .langsw button.on{background:var(--plum);color:#fff}
-.banner{background:var(--pink);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;margin:14px 0}
-.season{background:var(--ink);color:var(--page);border-radius:20px;padding:16px;margin:14px 0}
-.season .k{font-size:12px;color:var(--lilac);text-transform:uppercase;letter-spacing:.05em}
-.season .v{font-family:Georgia,serif;font-size:24px;font-weight:700;margin-top:4px}
-.season .m{font-size:13px;color:var(--lilac);margin-top:6px;line-height:1.4}
-.child{background:var(--card);border-radius:20px;padding:16px;margin-top:12px;border:1px solid var(--line)}
+
+h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
+.lead{margin:0;font-size:15px;color:var(--muted)}
+
+/* Reminder banner */
+.banner{margin-top:var(--gap);background:var(--pink);border-radius:var(--r-control);padding:14px 16px;font-size:14px;line-height:1.5}
+
+/* Season card: the countdown, the one dark card on the page */
+.season{margin-top:var(--gap);background:var(--ink);color:#fff;border-radius:var(--r-card);padding:20px}
+.season .k{font-size:13px;color:var(--lilac)}
+.season .v{font:700 24px/1.2 Georgia,serif;margin-top:6px}
+.season .m{font-size:14px;color:var(--lilac);margin-top:6px}
+
+/* Child cards: same white card as the Add clothes page */
+.child{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
 .child-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.child-name{font-family:Georgia,serif;font-weight:700;font-size:18px}
-.child-count{font-size:13px;color:var(--muted)}
-.bar{height:8px;border-radius:999px;background:var(--lilac);margin:10px 0 6px;overflow:hidden}
+.child-name{font:700 19px/1.2 Georgia,serif}
+.child-count{font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:999px;background:var(--lilac);margin:12px 0 4px;overflow:hidden}
 .bar>span{display:block;height:100%;background:var(--plum);border-radius:999px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.have{font-size:13px;color:var(--muted)}
-.miss{font-size:13px;font-weight:700;color:var(--plum);white-space:nowrap}
-.done{font-size:13px;color:var(--muted);white-space:nowrap}
-.empty{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;font-size:15px;line-height:1.5;border:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--plum);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:16px;padding:0 22px;text-decoration:none;margin-top:12px}
-.note{font-size:13px;line-height:1.45;color:var(--muted);margin:18px 0 0}
-.have.note{font-style:italic;margin-top:3px}
+.have{font-size:14px;color:var(--muted)}
+.have.note{font-style:italic;margin-top:4px}
+.miss{font-size:14px;font-weight:700;color:var(--plum);white-space:nowrap}
+.done{font-size:14px;color:var(--muted);white-space:nowrap}
+.child>.have{margin-top:12px}
+
+/* Empty state */
+.empty{margin-top:var(--gap);background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--plum);color:#fff;font:700 17px/1 Georgia,serif;padding:0 22px;text-decoration:none;margin-top:14px}
+
+.note{margin:var(--gap) 0 0;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="top">
-  <a href="/" class="home">&larr; <span>Skifteboksen</span></a>
-  <span class="langsw"><button class="on" data-lang="no">Norsk</button><button data-lang="en">English</button></span>
-</div>
+
+<header class="topbar">
+  <a href="/" class="home">&larr; Skifteboksen</a>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
 
 <h1><span class="no">Neste sesong</span><span class="en">Next season</span></h1>
-<p class="sub"><span class="no">Se hva som mangler før neste sesong, per barn. Alle klesplagg skal ha minst to, så det finnes en reserve.</span><span class="en">See what is missing before the next season, per child. Every item needs at least two, so there is a spare.</span></p>
+<p class="lead"><span class="no">Se hva som mangler før neste sesong, per barn. Alle klesplagg skal ha minst to, så det finnes en reserve.</span><span class="en">See what is missing before the next season, per child. Every item needs at least two, so there is a spare.</span></p>
 
 <div id="banner" class="banner" hidden></div>
 <div id="season" class="season" hidden></div>

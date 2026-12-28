@@ -24,7 +24,7 @@ html.en .no{display:none}
 :focus-visible{outline:3px solid var(--plum); outline-offset:2px}
 
 /* Header */
-.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .home{font:700 17px/1 Georgia,serif;color:var(--ink);text-decoration:none;padding:12px 0}
 .langsw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
 .langsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
@@ -64,7 +64,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 }
 .chip:hover{border-color:var(--plum)}
 .chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
-.chip.dash{background:transparent;border:1.5px dashed var(--ink)}
+.chip.dash{background:transparent;border:1.5px dashed var(--plum);color:var(--plum)}
 .chip small{display:block;font-size:12px;font-weight:400;opacity:.85}
 
 /* Sports: a list, one item per row, so long names never break the grid */
@@ -83,9 +83,10 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 .field:focus,.note-field:focus{border-color:var(--plum);outline:none}
 .counter{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
 
-.newcat{display:none;gap:8px;margin-top:10px}
-.newcat.open{display:flex}
-.newcat .field{flex:1;min-height:48px;border-radius:999px}
+.newcat{display:none;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.newcat.open{display:grid}
+.newcat .field{min-height:48px;border-radius:999px;padding:0 16px}
+.newcat .btn{min-height:48px;padding:0 22px}
 
 /* Templates */
 .tplbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
@@ -119,7 +120,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 </head>
 <body>
 
-<header class="bar">
+<header class="topbar">
   <a href="/" class="home">&larr; Skifteboksen</a>
   <span class="langsw" role="group" aria-label="Språk / Language">
     <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
@@ -146,7 +147,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
   <div class="chips" id="cats"></div>
   <div class="newcat" id="newcat">
     <input class="field" id="newcatName" maxlength="30" aria-label="Ny kategori" placeholder="Navn på kategori">
-    <button class="btn" id="newcatSave" style="min-height:48px;padding:0 18px" type="button">OK</button>
+    <button class="btn" id="newcatSave" type="button">OK</button>
   </div>
 </section>
 
