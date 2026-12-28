@@ -61,6 +61,15 @@
     return n;
   }
 
+  // Notes the user wrote for items of this name (spare sets can each carry one).
+  function notesFor(data, person, name) {
+    var out = [];
+    data.items.forEach(function (i) {
+      if (i.p === person && i.n === name && i.note && out.indexOf(i.note) === -1) out.push(i.note);
+    });
+    return out;
+  }
+
   function render() {
     var data = load();
     var now = new Date();
@@ -131,6 +140,9 @@
         var left = el("div");
         left.appendChild(el("div", "", r.name));
         left.appendChild(el("div", "have", isEn() ? r.have + " of " + MIN : r.have + " av " + MIN));
+        notesFor(data, person, r.name).forEach(function (note) {
+          left.appendChild(el("div", "have note", (isEn() ? "Note: " : "Notat: ") + note));
+        });
         row.appendChild(left);
         if (r.have >= MIN) {
           row.appendChild(el("span", "done", isEn() ? "Ready" : "Klar"));

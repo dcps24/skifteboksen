@@ -109,12 +109,37 @@
     toast(document.documentElement.classList.contains("en") ? "Category saved" : "Kategori lagret");
   }
 
+  var SPARE_NAME = "Skifteklær";
+  var SPARE_DEFAULT = { no: "Undertøy, sokker, bukse, genser og et ekstra varmlag", en: "Underwear, socks, trousers, a top and an extra warm layer" };
+  var noteTouched = false;
+  function isEnNow() { return document.documentElement.classList.contains("en"); }
+  function spareDefault() { return isEnNow() ? SPARE_DEFAULT.en : SPARE_DEFAULT.no; }
+  function refreshNotePlaceholder() {
+    $("note").placeholder = isEnNow() ? "Write a note, for example \"for the winter cabin\"" : "Skriv et notat, for eksempel \"til vinterhytta\"";
+  }
+  function renderSpare() {
+    var box = $("spare");
+    box.innerHTML = "";
+    box.appendChild(chip(isEnNow() ? "Spare set" : "Skifteklær", sel.cat === SPARE_NAME, { key: "cat", value: SPARE_NAME }));
+  }
+  // Selecting a category: spare clothes gets an editable default note, unless the user already typed one.
+  function selectCat(name) {
+    var previous = sel.cat;
+    sel.cat = name;
+    if (name === SPARE_NAME && !noteTouched) $("note").value = spareDefault();
+    if (previous === SPARE_NAME && name !== SPARE_NAME && !noteTouched) $("note").value = "";
+    renderCats(); renderSports(); renderSpare();
+  }
   function saveItem() {
     var info = sportInfo(sel.cat);
     var item = { n: sel.cat, cat: sel.cat, p: sel.person, d: false, sport: !!info, seasons: info ? info.seasons : null, at: new Date().toISOString() };
+    var note = $("note").value.trim();
+    if (note) item.note = note.slice(0, 140);
     data.items.push(item);
     if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
     toast(document.documentElement.classList.contains("en") ? "Saved to " + sel.person : "Lagret for " + sel.person);
+    noteTouched = false;
+    $("note").value = sel.cat === SPARE_NAME ? spareDefault() : "";
   }
 
   // Events
@@ -125,12 +150,17 @@
   $("cats").addEventListener("click", function (e) {
     if (e.target.id === "openNew") { $("newcat").classList.add("open"); $("newcatName").focus(); return; }
     var b = e.target.closest("[data-cat]"); if (!b) return;
-    sel.cat = b.dataset.cat; renderCats(); renderSports();
+    selectCat(b.dataset.cat);
   });
   $("sports").addEventListener("click", function (e) {
     var b = e.target.closest("[data-cat]"); if (!b) return;
-    sel.cat = b.dataset.cat; renderCats(); renderSports();
+    selectCat(b.dataset.cat);
   });
+  $("spare").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    selectCat(b.dataset.cat);
+  });
+  $("note").addEventListener("input", function () { noteTouched = true; });
   $("newcatSave").addEventListener("click", addCategory);
   $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
   $("save").addEventListener("click", saveItem);
@@ -143,7 +173,8 @@
       document.documentElement.classList.toggle("en", en);
       document.documentElement.lang = en ? "en" : "nb";
       document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      renderCats(); renderSports();
+      renderCats(); renderSports(); renderSpare(); refreshNotePlaceholder();
+      if (sel.cat === SPARE_NAME && !noteTouched) $("note").value = spareDefault();
     });
   });
 
@@ -195,5 +226,7 @@
   renderPeople();
   renderCats();
   renderSports();
+  renderSpare();
+  refreshNotePlaceholder();
   renderTemplates();
 })();
