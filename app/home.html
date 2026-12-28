@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – hjem</title>
+<style>
+:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--r-card:24px;--r-control:16px}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;padding:16px 20px 104px}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 Georgia,serif}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--plum)}
+.langsw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.langsw button.on{background:var(--plum);color:#fff}
+.search{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px;color:var(--muted);font-size:15px}
+.summary{margin-top:var(--r-card)==0?0:18px;background:var(--ink);color:#fff;border-radius:var(--r-card);padding:20px}
+.summary .k{font-size:13px;color:var(--lilac)}
+.summary .v{font:700 24px/1.2 Georgia,serif;margin-top:6px}
+.summary .m{display:flex;justify-content:space-between;font-size:14px;color:var(--lilac);margin-top:12px}
+.summary .bar{height:8px;border-radius:999px;background:#4f3d66;margin-top:14px;overflow:hidden}
+.summary .bar>span{display:block;height:100%;background:#fff;border-radius:999px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px}
+.sec h2{font:700 18px/1.3 Georgia,serif;margin:0}
+.sec a{font-size:14px;color:var(--plum);font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-control);min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:10px}
+.cat svg{width:26px;height:26px;stroke:var(--plum);fill:none;stroke-width:1.8}
+.cat:hover{border-color:var(--plum)}
+.list{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{font-size:15px;font-weight:600}
+.item .s{font-size:13px;color:var(--muted)}
+.miss{font-size:13px;font-weight:700;color:var(--plum);white-space:nowrap}
+.empty{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;font-size:15px}
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));height:72px}
+.tab{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;min-height:44px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tab.on{color:var(--plum);font-weight:700}
+.fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:30px;line-height:1;cursor:pointer;justify-self:center;margin-top:-22px;box-shadow:0 2px 6px rgba(59,42,79,.25)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Skifteboksen</span>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<div class="search"><span class="no">Søk klær, barn eller plagg…</span><span class="en">Search clothes, children or items…</span></div>
+
+<section class="summary" id="summary" aria-live="polite">
+  <div class="k" id="sumKey"></div>
+  <div class="v" id="sumVal"></div>
+  <div class="m"><span id="sumLeft"></span><span id="sumMissing"></span></div>
+  <div class="bar"><span id="sumBar" style="width:0"></span></div>
+</section>
+
+<div class="sec"><h2><span class="no">Kategorier</span><span class="en">Categories</span></h2><a href="#" data-go="add"><span class="no">Legg til</span><span class="en">Add</span></a></div>
+<div class="grid" id="cats"></div>
+
+<div class="sec"><h2><span class="no">Mangler nå</span><span class="en">Missing now</span></h2><a href="#" data-go="next"><span class="no">Se alle</span><span class="en">See all</span></a></div>
+<div id="missing"></div>
+
+<nav class="tabs" aria-label="Hovedmeny">
+  <button class="tab on" data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="no">Hjem</span><span class="en">Home</span></button>
+  <button class="tab" data-go="add"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg><span class="no">Klær</span><span class="en">Clothes</span></button>
+  <button class="fab" data-go="add" aria-label="Legg til klær"><span class="no">+</span></button>
+  <button class="tab" data-go="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="no">Sesong</span><span class="en">Season</span></button>
+  <button class="tab" data-go="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="no">Profil</span><span class="en">Profile</span></button>
+</nav>
+
+<script>
+(function () {
+  var KEY = "skifteboksen.v1", MIN = 2, SPARE = "Skifteklær";
+  var NEXT = [
+    { key: "var", no: "Vår", en: "Spring", start: 3, items: ["Regnjakke", "Lette bukser", "Gensere", "Regnstøvler"] },
+    { key: "sommer", no: "Sommer", en: "Summer", start: 6, items: ["Shorts", "T-skjorter", "Solhatt", "Solbriller", "Badetøy", "Sandaler"] },
+    { key: "host", no: "Høst", en: "Autumn", start: 9, items: ["Høstjakke", "Regntøy", "Gensere", "Joggesko"] },
+    { key: "vinter", no: "Vinter", en: "Winter", start: 12, items: ["Vinterjakke", "Vinterbukse", "Lue", "Votter", "Ullundertøy", "Varme sokker", "Vinterstøvler"] }
+  ];
+  var CATS = [
+    { no: "Jakker", en: "Jackets", icon: '<path d="M8 3 L4 6 L5 11 L7 10 L7 21 H17 L17 10 L19 11 L20 6 L16 3 Q12 6 8 3Z"/>' },
+    { no: "Bukser", en: "Trousers", icon: '<path d="M7 3 H17 L16 21 H13 L12 10 L11 21 H8 Z"/>' },
+    { no: "Ullundertøy", en: "Base layers", icon: '<path d="M9 3 L3 6 L5 10 L7 9 L7 21 H17 L17 9 L19 10 L21 6 L15 3 Q12 5 9 3Z"/>' },
+    { no: "Regntøy", en: "Rainwear", icon: '<path d="M3 12 Q12 2 21 12 Z M12 12 V19 Q12 21 10 20"/>' },
+    { no: "Sko", en: "Shoes", icon: '<path d="M3 16 Q6 12 9 14 L13 16 H21 V19 H3 Z"/>' },
+    { no: "Lue og votter", en: "Hats & gloves", icon: '<path d="M5 14 Q5 4 12 4 Q19 4 19 14 Z M4 14 H20 V17 H4 Z"/>' }
+  ];
+  function isEn() { return document.documentElement.classList.contains("en"); }
+  function t(no, en) { return isEn() ? en : no; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); return d && Array.isArray(d.items) ? d : null; } catch (e) { return null; } }
+  function nextSwitch(now) {
+    var starts = [3, 6, 9, 12];
+    for (var y = now.getFullYear(); y <= now.getFullYear() + 1; y++) for (var i = 0; i < starts.length; i++) { var d = new Date(y, starts[i] - 1, 1); if (d > now) return d; }
+    return null;
+  }
+  function seasonFor(date) { for (var i = 0; i < NEXT.length; i++) if (NEXT[i].start === date.getMonth() + 1) return NEXT[i]; return null; }
+  function have(data, p, n) { var c = 0; data.items.forEach(function (i) { if (i.p === p && i.n === n) c++; }); return c; }
+  function dateText(d) { var m = isEn() ? ["January","February","March","April","May","June","July","August","September","October","November","December"] : ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"]; return isEn() ? m[d.getMonth()] + " " + d.getDate() : d.getDate() + ". " + m[d.getMonth()]; }
+
+  function renderCats() {
+    var box = document.getElementById("cats"); box.textContent = "";
+    CATS.forEach(function (c) {
+      var b = el("button", "cat"); b.type = "button"; b.setAttribute("data-go", "add");
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24"); svg.innerHTML = c.icon;
+      b.appendChild(svg);
+      b.appendChild(el("span", "", t(c.no, c.en)));
+      box.appendChild(b);
+    });
+  }
+
+  function renderSummary(data) {
+    var now = new Date(), target = nextSwitch(now), season = target ? seasonFor(target) : null;
+    var key = document.getElementById("sumKey"), val = document.getElementById("sumVal"), left = document.getElementById("sumLeft"), miss = document.getElementById("sumMissing"), bar = document.getElementById("sumBar");
+    key.textContent = t("Neste sesong", "Next season");
+    if (!data || !season) { val.textContent = t("Legg til klær for å starte", "Add clothes to get started"); left.textContent = ""; miss.textContent = ""; bar.style.width = "0"; return; }
+    var days = Math.ceil((target - now) / 86400000);
+    val.textContent = t(season.no + " starter " + dateText(target), season.en + " starts " + dateText(target));
+    left.textContent = t("Om " + days + " dager", days + " days left");
+    var people = data.people || [], required = season.items.concat([SPARE]), total = 0, ready = 0, missing = 0;
+    people.forEach(function (p) { required.forEach(function (n) { total++; var h = have(data, p, n); if (h >= MIN) ready++; else missing += MIN - h; }); });
+    miss.textContent = t(missing + " mangler", missing + " missing");
+    bar.style.width = total ? Math.round((ready / total) * 100) + "%" : "0";
+  }
+
+  function renderMissing(data) {
+    var box = document.getElementById("missing"); box.textContent = "";
+    if (!data) { var e = el("div", "empty", t("Ingen klær er lagt til ennå.", "No clothes have been added yet.")); box.appendChild(e); return; }
+    var now = new Date(), target = nextSwitch(now), season = target ? seasonFor(target) : null;
+    if (!season) return;
+    var rows = [];
+    (data.people || []).forEach(function (p) {
+      season.items.concat([SPARE]).forEach(function (n) { var h = have(data, p, n); if (h < MIN) rows.push({ p: p, n: n, m: MIN - h }); });
+    });
+    if (!rows.length) { box.appendChild(el("div", "empty", t("Alt er klart til neste sesong.", "Everything is ready for next season."))); return; }
+    var list = el("div", "list");
+    rows.slice(0, 4).forEach(function (r) {
+      var row = el("div", "item");
+      var left = el("div"); left.appendChild(el("div", "t", r.n)); left.appendChild(el("div", "s", r.p));
+      row.appendChild(left);
+      row.appendChild(el("span", "miss", t("Mangler " + r.m, "Missing " + r.m)));
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+  }
+
+  function refresh() { var d = load(); renderCats(); renderSummary(d); renderMissing(d); }
+
+  // Navigation: tell the page that contains this screen which view to show (no-op when opened alone).
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    e.preventDefault();
+    var view = b.getAttribute("data-go");
+    if (view === "home") return;
+    if (window.parent !== window) window.parent.postMessage({ skifteboksenView: view }, "*");
+    else window.location.href = view === "add" ? "add.html" : "status.html";
+  });
+
+  document.querySelectorAll(".langsw button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var en = b.dataset.lang === "en";
+      document.documentElement.classList.toggle("en", en);
+      document.documentElement.lang = en ? "en" : "nb";
+      document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      refresh();
+    });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
