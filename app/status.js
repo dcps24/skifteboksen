@@ -28,7 +28,7 @@
 
   // First day of the next season switch after `now`.
   function nextSwitch(now) {
-    var starts = [3, 6, 9, 12];
+    var starts = Object.keys(SEASONS).map(function (k) { return SEASONS[k].start; }).sort(function (a, b) { return a - b; });
     for (var y = now.getFullYear(); y <= now.getFullYear() + 1; y++) {
       for (var i = 0; i < starts.length; i++) {
         var d = new Date(y, starts[i] - 1, 1);
