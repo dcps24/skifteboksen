@@ -65,6 +65,45 @@
     return out;
   }
 
+  // All four seasons, in the order they come, each with every child's progress per item.
+  function nextStartOf(startMonth, now) {
+    for (var y = now.getFullYear(); y <= now.getFullYear() + 1; y++) {
+      var d = new Date(y, startMonth - 1, 1);
+      if (d > now) return d;
+    }
+    return null;
+  }
+  function renderAll(data, cfgNow) {
+    var box = $("allseasons");
+    box.querySelectorAll(".sblock").forEach(function (n) { n.remove(); });
+    var now = new Date();
+    var list = cfgNow.seasons.map(function (s) { return { s: s, date: nextStartOf(s.start, now) }; })
+      .sort(function (a, b) { return a.date - b.date; });
+    var nextKey = list.length ? list[0].s.key : null;
+    var people = (data && data.people) || [];
+    list.forEach(function (x) {
+      var s = x.s;
+      var blk = el("div", "sblock");
+      var head = el("div", "sh");
+      head.appendChild(el("div", "sn", isEn() ? s.en : s.no));
+      head.appendChild(el("div", "sd", (isEn() ? "Starts " : "Starter ") + dateText(x.date) + (s.key === nextKey ? (isEn() ? " · next" : " · neste") : "")));
+      blk.appendChild(head);
+      s.items.concat([SPARE]).forEach(function (name) {
+        var row = el("div", "sitem");
+        row.appendChild(el("div", "iname", name));
+        var pills = el("div", "pills");
+        if (!people.length) pills.appendChild(el("span", "pill", isEn() ? "Add a child first" : "Legg til et barn først"));
+        people.forEach(function (p) {
+          var have = haveCount(data || { people: [], items: [] }, p, name);
+          pills.appendChild(el("span", "pill" + (have >= MIN ? " ok" : "") + (s.key === nextKey ? " next" : ""), p + " " + Math.min(have, MIN) + "/" + MIN));
+        });
+        row.appendChild(pills);
+        blk.appendChild(row);
+      });
+      box.appendChild(blk);
+    });
+  }
+
   function render() {
     var data = load();
     var cfgNow = SKIFT.cfg(data);
@@ -72,6 +111,7 @@
     REMIND_DAYS = cfgNow.reminderWeeks * 7;
     SEASONS = {};
     cfgNow.seasons.forEach(function (x) { SEASONS[x.key] = x; });
+    renderAll(data, cfgNow);
     var now = new Date();
     var target = nextSwitch(now);
     var seasonKey = target ? seasonStartingIn(target) : null;

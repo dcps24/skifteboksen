@@ -154,7 +154,7 @@
     e.preventDefault();
     var view = a.getAttribute("data-go");
     if (window.parent !== window) window.parent.postMessage({ skifteboksenView: view }, "*");
-    else window.location.href = view === "home" ? "../" : (view + ".html");
+    else window.location.href = view === "home" ? "home.html" : (view + ".html");
   });
 
   renderSteppers(); renderSeasons(); renderClothes(); renderPrefs();

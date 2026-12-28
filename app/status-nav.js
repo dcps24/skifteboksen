@@ -5,6 +5,6 @@ document.addEventListener("click", function (e) {
   e.preventDefault();
   var view = b.getAttribute("data-go");
   if (window.parent !== window) { window.parent.postMessage({ skifteboksenView: view }, "*"); return; }
-  var map = { home: "../", add: "add.html", next: "status.html" };
+  var map = { home: "home.html", add: "add.html", next: "status.html" };
   window.location.href = map[view];
 });

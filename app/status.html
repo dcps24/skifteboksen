@@ -71,6 +71,19 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 .sec a,.lead a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .seg button{min-height:40px}
 @media (max-width:380px){.langsw button{padding:0 10px;font-size:13px}.brand{font-size:16px}.langsw{padding:3px}}
+.allseasons{margin-top:24px}
+.allseasons h2{font:700 18px/1.3 Georgia,serif;margin:0 0 10px}
+.sblock{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;margin-top:12px}
+.sblock .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sblock .sn{font:700 17px/1.2 Georgia,serif}
+.sblock .sd{font-size:13px;color:var(--muted)}
+.sitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.sitem:first-of-type{border-top:0}
+.sitem .iname{font-weight:600;font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lilac);color:var(--ink)}
+.pill.ok{background:var(--plum);color:#fff}
+.pill.next{outline:2px solid var(--plum);outline-offset:1px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#7A4FA3">
@@ -82,7 +95,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 <body>
 
 <header class="topbar">
-  <a href="../" class="home" data-go="home"><span class="back" aria-hidden="true">←</span><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#7A4FA3"/>
+  <a href="home.html" class="home" data-go="home"><span class="back" aria-hidden="true">←</span><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#7A4FA3"/>
   <rect x="12" y="14" width="40" height="12" rx="5" fill="#E9DDF5"/>
   <rect x="27" y="18" width="10" height="3.5" rx="1.75" fill="#7A4FA3"/>
   <path d="M14 27 H50 V44 Q50 50 44 50 H20 Q14 50 14 44 Z" fill="#FFFFFF"/>
@@ -101,6 +114,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 
 <div id="banner" class="banner" hidden></div>
 <div id="season" class="season" hidden></div>
+<section class="allseasons" id="allseasons" aria-labelledby="h-all"><h2 id="h-all"><span class="no">Alle sesonger</span><span class="en">All seasons</span></h2></section>
 <div id="children"></div>
 <div id="empty" class="empty" hidden>
   <span class="no">Ingen klær er lagt til ennå. Legg til klær først, så vises hva som mangler.</span>
