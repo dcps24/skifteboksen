@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – profil og innstillinger</title>
+<style>
+:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--r-card:24px;--r-control:16px}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;padding:16px 20px 40px}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.home{font:700 17px/1 Georgia,serif;color:var(--ink);text-decoration:none;padding:12px 0}
+.langsw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.langsw button.on{background:var(--plum);color:#fff}
+h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
+.lead{margin:0;font-size:15px;color:var(--muted)}
+h2{font:700 18px/1.3 Georgia,serif;margin:28px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line);min-height:60px}
+.row:first-child{border-top:0}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--muted)}
+.step{display:inline-flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px/1 Georgia,serif;cursor:pointer}
+.step output{min-width:28px;text-align:center;font-weight:700}
+.season{border-top:1px solid var(--line)}
+.season:first-child{border-top:0}
+.season>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.season .t{font:700 17px/1.2 Georgia,serif}
+.season .s{font-size:13px;color:var(--muted)}
+.chev{transition:transform .15s;color:var(--plum);font-weight:700}
+.season.open .chev{transform:rotate(90deg)}
+.panel{display:none;padding:4px 18px 18px}
+.season.open .panel{display:block}
+.field{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;border-radius:999px;padding:0 16px}
+select.field{appearance:auto}
+.inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--plum);color:#fff;font:700 16px/1 Georgia,serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum);border:1px solid var(--plum)}
+.items{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--page);border-radius:var(--r-control);padding:10px 14px;font-size:15px}
+.item button{background:none;border:0;color:var(--plum);font:inherit;font-weight:700;cursor:pointer;min-height:36px;padding:0 6px}
+.clothes{margin-top:8px}
+.cl{padding:14px 18px;border-top:1px solid var(--line)}
+.cl:first-child{border-top:0}
+.cl .name{font-weight:600;margin-bottom:8px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.tg{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tg.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.addrow{padding:14px 18px;border-top:1px solid var(--line)}
+.saved{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../" class="home" data-go="home">&larr; Skifteboksen</a>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<h1><span class="no">Profil og innstillinger</span><span class="en">Profile and settings</span></h1>
+<p class="lead"><span class="no">Sesonger, klær og påminnelser. Endringer lagres på denne enheten.</span><span class="en">Seasons, clothes and reminders. Changes are saved on this device.</span></p>
+
+<h2><span class="no">Innstillinger</span><span class="en">Settings</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Minst per klesplagg</span><span class="en">Minimum per item</span></div><div class="s"><span class="no">Reserve for hvert plagg</span><span class="en">A spare for every item</span></div></div>
+    <div class="step"><button type="button" data-step="minimum" data-d="-1" aria-label="Mindre">−</button><output id="minimum">2</output><button type="button" data-step="minimum" data-d="1" aria-label="Mer">+</button></div>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Påminnelse før sesongstart</span><span class="en">Reminder before the season</span></div><div class="s"><span class="no">Antall uker før første dag i måneden</span><span class="en">Weeks before the first day of the month</span></div></div>
+    <div class="step"><button type="button" data-step="reminderWeeks" data-d="-1" aria-label="Færre uker">−</button><output id="reminderWeeks">4</output><button type="button" data-step="reminderWeeks" data-d="1" aria-label="Flere uker">+</button></div>
+  </div>
+</div>
+
+<h2><span class="no">Sesonger</span><span class="en">Seasons</span></h2>
+<div class="card" id="seasons"></div>
+
+<h2><span class="no">Klær og sesonger</span><span class="en">Clothes and seasons</span></h2>
+<p class="lead" style="margin-bottom:10px"><span class="no">Velg hvilke sesonger hvert klesplagg hører til.</span><span class="en">Choose which seasons each item belongs to.</span></p>
+<div class="card clothes" id="clothes"></div>
+<div class="inline" style="margin-top:12px">
+  <input class="field" id="newCloth" maxlength="40" aria-label="Nytt klesplagg" placeholder="Nytt klesplagg">
+  <button class="btn ghost" id="addCloth" type="button"><span class="no">Legg til</span><span class="en">Add</span></button>
+</div>
+
+<div class="saved" id="saved" role="status"></div>
+
+<script src="season-config.js"></script>
+<script>
+(function () {
+  var MONTHS_NO = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+  var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function isEn() { return document.documentElement.classList.contains("en"); }
+  function t(no, en) { return isEn() ? en : no; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function $(id) { return document.getElementById(id); }
+
+  var data = SKIFT.load() || { people: [], categories: [], items: [], sports: [] };
+  var c = SKIFT.cfg(data);
+  var seasons = c.seasons;
+  var extra = c.extra.slice();
+  var minimum = c.minimum, reminderWeeks = c.reminderWeeks;
+  var openKey = null;
+
+  function flash(msg) {
+    var s = $("saved"); s.textContent = msg;
+    clearTimeout(flash.t); flash.t = setTimeout(function () { s.textContent = ""; }, 1600);
+  }
+  function persist() {
+    data.settings = { minimum: minimum, reminderWeeks: reminderWeeks, seasons: seasons, extraClothes: extra };
+    SKIFT.save(data);
+    flash(t("Lagret", "Saved"));
+  }
+  function monthName(m) { return (isEn() ? MONTHS_EN : MONTHS_NO)[m - 1]; }
+
+  function renderSteppers() {
+    $("minimum").textContent = minimum;
+    $("reminderWeeks").textContent = reminderWeeks;
+  }
+
+  function renderSeasons() {
+    var box = $("seasons"); box.textContent = "";
+    seasons.forEach(function (s) {
+      var wrap = el("div", "season" + (openKey === s.key ? " open" : ""));
+      var head = el("button", null); head.type = "button";
+      var left = el("div");
+      left.appendChild(el("div", "t", t(s.no, s.en)));
+      left.appendChild(el("div", "s", t("Starter " + monthName(s.start), "Starts " + monthName(s.start)) + " · " + s.items.length + " " + t("klær", "items")));
+      head.appendChild(left);
+      head.appendChild(el("span", "chev", "›"));
+      head.addEventListener("click", function () { openKey = openKey === s.key ? null : s.key; renderSeasons(); });
+      wrap.appendChild(head);
+
+      var panel = el("div", "panel");
+      var label = el("div", "s", t("Første måned", "First month")); label.style.margin = "6px 0";
+      panel.appendChild(label);
+      var sel = el("select", "field");
+      for (var m = 1; m <= 12; m++) { var o = el("option", null, monthName(m)); o.value = m; if (m === s.start) o.selected = true; sel.appendChild(o); }
+      sel.addEventListener("change", function () { s.start = parseInt(sel.value, 10); persist(); renderSeasons(); });
+      panel.appendChild(sel);
+
+      var list = el("div", "items");
+      s.items.forEach(function (name, idx) {
+        var it = el("div", "item"); it.appendChild(el("span", null, name));
+        var rm = el("button", null, t("Fjern", "Remove")); rm.type = "button";
+        rm.addEventListener("click", function () { s.items.splice(idx, 1); persist(); renderSeasons(); renderClothes(); });
+        it.appendChild(rm); list.appendChild(it);
+      });
+      panel.appendChild(list);
+
+      var row = el("div", "inline");
+      var inp = el("input", "field"); inp.maxLength = 40; inp.placeholder = t("Legg til klesplagg i " + s.no.toLowerCase(), "Add an item to " + s.en.toLowerCase());
+      var btn = el("button", "btn", t("Legg til", "Add")); btn.type = "button";
+      function addHere() {
+        var v = inp.value.trim(); if (!v) return;
+        if (s.items.indexOf(v) === -1) s.items.push(v);
+        inp.value = ""; persist(); renderSeasons(); renderClothes();
+      }
+      btn.addEventListener("click", addHere);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addHere(); } });
+      row.appendChild(inp); row.appendChild(btn); panel.appendChild(row);
+
+      wrap.appendChild(panel);
+      box.appendChild(wrap);
+    });
+  }
+
+  function allClothes() {
+    var names = [];
+    seasons.forEach(function (s) { s.items.forEach(function (n) { if (names.indexOf(n) === -1) names.push(n); }); });
+    extra.forEach(function (n) { if (names.indexOf(n) === -1) names.push(n); });
+    return names;
+  }
+
+  function renderClothes() {
+    var box = $("clothes"); box.textContent = "";
+    var names = allClothes();
+    if (!names.length) { box.appendChild(el("div", "cl", t("Ingen klesplagg ennå.", "No items yet."))); return; }
+    names.forEach(function (name) {
+      var row = el("div", "cl");
+      row.appendChild(el("div", "name", name));
+      var tg = el("div", "toggles");
+      seasons.forEach(function (s) {
+        var on = s.items.indexOf(name) !== -1;
+        var b = el("button", "tg" + (on ? " on" : ""), t(s.no, s.en)); b.type = "button"; b.setAttribute("aria-pressed", on);
+        b.addEventListener("click", function () {
+          var i = s.items.indexOf(name);
+          if (i === -1) s.items.push(name); else s.items.splice(i, 1);
+          persist(); renderSeasons(); renderClothes();
+        });
+        tg.appendChild(b);
+      });
+      row.appendChild(tg);
+      box.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = parseInt(b.dataset.d, 10);
+      if (b.dataset.step === "minimum") minimum = Math.min(5, Math.max(1, minimum + d));
+      else reminderWeeks = Math.min(8, Math.max(1, reminderWeeks + d));
+      renderSteppers(); persist();
+    });
+  });
+
+  $("addCloth").addEventListener("click", function () {
+    var inp = $("newCloth"); var v = inp.value.trim(); if (!v) return;
+    if (allClothes().indexOf(v) === -1) extra.push(v);
+    inp.value = ""; persist(); renderClothes();
+  });
+
+  document.querySelectorAll(".langsw button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var en = b.dataset.lang === "en";
+      document.documentElement.classList.toggle("en", en);
+      document.documentElement.lang = en ? "en" : "nb";
+      document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      renderSeasons(); renderClothes();
+    });
+  });
+
+  // Same navigation rule as the other screens
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-go]"); if (!a) return;
+    e.preventDefault();
+    var view = a.getAttribute("data-go");
+    if (window.parent !== window) window.parent.postMessage({ skifteboksenView: view }, "*");
+    else window.location.href = view === "home" ? "../" : (view + ".html");
+  });
+
+  renderSteppers(); renderSeasons(); renderClothes();
+})();
+</script>
+</body>
+</html>

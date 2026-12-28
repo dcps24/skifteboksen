@@ -6,12 +6,7 @@
   var REMIND_DAYS = 28;        // reminder four weeks before the season switch
 
   // Seasons switch on the first day of a calendar month (as agreed).
-  var SEASONS = {
-    vinter: { no: "Vinter", en: "Winter", start: 12, items: ["Vinterjakke", "Vinterbukse", "Lue", "Votter", "Ullundertøy", "Varme sokker", "Vinterstøvler"] },
-    var:    { no: "Vår", en: "Spring", start: 3, items: ["Regnjakke", "Lette bukser", "Gensere", "Regnstøvler"] },
-    sommer: { no: "Sommer", en: "Summer", start: 6, items: ["Shorts", "T-skjorter", "Solhatt", "Solbriller", "Badetøy", "Sandaler"] },
-    host:   { no: "Høst", en: "Autumn", start: 9, items: ["Høstjakke", "Regntøy", "Gensere", "Joggesko"] }
-  };
+  var SEASONS = {};
   var MONTHS_NO = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
   var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -72,6 +67,11 @@
 
   function render() {
     var data = load();
+    var cfgNow = SKIFT.cfg(data);
+    MIN = cfgNow.minimum;
+    REMIND_DAYS = cfgNow.reminderWeeks * 7;
+    SEASONS = {};
+    cfgNow.seasons.forEach(function (x) { SEASONS[x.key] = x; });
     var now = new Date();
     var target = nextSwitch(now);
     var seasonKey = target ? seasonStartingIn(target) : null;
@@ -170,5 +170,6 @@
     });
   });
 
+  window.addEventListener("message", function (e) { if (e.data && e.data.refresh) render(); });
   render();
 })();

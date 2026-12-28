@@ -184,13 +184,8 @@
 
 
   // Templates: one list for children and adults. Applying a template adds its items for the chosen nickname.
-  var TEMPLATES = [
-    { id: "vinter", no: "Vinter", en: "Winter", items: ["Vinterjakke", "Vinterbukse", "Lue", "Votter", "Ullundertøy", "Varme sokker", "Vinterstøvler"] },
-    { id: "var", no: "Vår", en: "Spring", items: ["Regnjakke", "Lette bukser", "Gensere", "Regnstøvler"] },
-    { id: "sommer", no: "Sommer", en: "Summer", items: ["Shorts", "T-skjorter", "Solhatt", "Solbriller", "Badetøy", "Sandaler"] },
-    { id: "host", no: "Høst", en: "Autumn", items: ["Høstjakke", "Regntøy", "Gensere", "Joggesko"] },
-    { id: "sport", no: "Sport", en: "Sport", items: ["Ski og langrenn", "Skøyter", "Svømmeutstyr", "Løpesko", "Sykkelklær", "Fotballdrakt", "Regnklær til sport"] }
-  ];
+  var SPORT_TEMPLATE = { id: "sport", no: "Sport", en: "Sport", items: ["Ski og langrenn", "Skøyter", "Svømmeutstyr", "Løpesko", "Sykkelklær", "Fotballdrakt", "Regnklær til sport"] };
+  var TEMPLATES = SKIFT.templates(SKIFT.load()).concat([SPORT_TEMPLATE]);
   var selTpl = TEMPLATES[0].id;
 
   function isEn() { return document.documentElement.classList.contains("en"); }
@@ -227,6 +222,12 @@
   });
   $("applyTpl").addEventListener("click", applyTemplate);
 
+  window.addEventListener("message", function (e) {
+    if (!(e.data && e.data.refresh)) return;
+    TEMPLATES = SKIFT.templates(SKIFT.load()).concat([SPORT_TEMPLATE]);
+    if (!TEMPLATES.some(function (x) { return x.id === selTpl; })) selTpl = TEMPLATES[0].id;
+    renderTemplates();
+  });
   renderPeople();
   renderCats();
   renderSports();

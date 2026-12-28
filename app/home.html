@@ -42,7 +42,6 @@ html.en .no{display:none}
 .tab{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;min-height:44px}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 .tab.on{color:var(--plum);font-weight:700}
-.tab:disabled{opacity:.45;cursor:default}
 .fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:30px;line-height:1;cursor:pointer;justify-self:center;margin-top:-22px;box-shadow:0 2px 6px rgba(59,42,79,.25)}
 </style>
 </head>
@@ -76,18 +75,14 @@ html.en .no{display:none}
   <button class="tab" data-go="add"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg><span class="no">Klær</span><span class="en">Clothes</span></button>
   <button class="fab" data-go="add" aria-label="Legg til klær"><span class="no">+</span></button>
   <button class="tab" data-go="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="no">Sesong</span><span class="en">Season</span></button>
-  <button class="tab" disabled aria-disabled="true" title="Kommer snart"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="no">Profil</span><span class="en">Profile</span></button>
+  <button class="tab" data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="no">Profil</span><span class="en">Profile</span></button>
 </nav>
 
+<script src="season-config.js"></script>
 <script>
 (function () {
   var KEY = "skifteboksen.v1", MIN = 2, SPARE = "Skifteklær";
-  var NEXT = [
-    { key: "var", no: "Vår", en: "Spring", start: 3, items: ["Regnjakke", "Lette bukser", "Gensere", "Regnstøvler"] },
-    { key: "sommer", no: "Sommer", en: "Summer", start: 6, items: ["Shorts", "T-skjorter", "Solhatt", "Solbriller", "Badetøy", "Sandaler"] },
-    { key: "host", no: "Høst", en: "Autumn", start: 9, items: ["Høstjakke", "Regntøy", "Gensere", "Joggesko"] },
-    { key: "vinter", no: "Vinter", en: "Winter", start: 12, items: ["Vinterjakke", "Vinterbukse", "Lue", "Votter", "Ullundertøy", "Varme sokker", "Vinterstøvler"] }
-  ];
+  var NEXT = [];
   var CATS = [
     { no: "Jakker", en: "Jackets", icon: '<path d="M8 3 L4 6 L5 11 L7 10 L7 21 H17 L17 10 L19 11 L20 6 L16 3 Q12 6 8 3Z"/>' },
     { no: "Bukser", en: "Trousers", icon: '<path d="M7 3 H17 L16 21 H13 L12 10 L11 21 H8 Z"/>' },
@@ -156,7 +151,12 @@ html.en .no{display:none}
     box.appendChild(list);
   }
 
-  function refresh() { var d = load(); renderCats(); renderSummary(d); renderMissing(d); }
+  function refresh() {
+    var d = load(), c = SKIFT.cfg(d);
+    MIN = c.minimum; NEXT = c.seasons;
+    renderCats(); renderSummary(d); renderMissing(d);
+  }
+  window.addEventListener("message", function (e) { if (e.data && e.data.refresh) refresh(); });
 
   // Navigation: tell the page that contains this screen which view to show (no-op when opened alone).
   document.addEventListener("click", function (e) {
@@ -165,7 +165,7 @@ html.en .no{display:none}
     var view = b.getAttribute("data-go");
     if (view === "home") return;
     if (window.parent !== window) window.parent.postMessage({ skifteboksenView: view }, "*");
-    else window.location.href = view === "add" ? "add.html" : "status.html";
+    else window.location.href = { add: "add.html", next: "status.html", profile: "profile.html" }[view];
   });
 
   document.querySelectorAll(".langsw button").forEach(function (b) {
