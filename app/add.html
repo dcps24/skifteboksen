@@ -54,7 +54,9 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 .hint{font-size:13px;color:var(--muted);margin:-4px 0 10px}
 
 /* Chips: one grid, equal cells, text wraps inside the cell */
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* A lone action or a single option spans the full row, so no grid cell is left half-empty */
+#cats .chip.dash,#spare .chip,#tpls .chip:last-child:nth-child(odd){grid-column:1/-1}
 .chip{
   min-height:48px; padding:10px 14px; border-radius:999px;
   border:1.5px solid transparent; background:var(--lilac); color:var(--ink);
@@ -90,7 +92,8 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 
 /* Templates */
 .tplbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
-.tplbox .chips{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.tplbox .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tplbox #tpls .chip:last-child:nth-child(3n+1){grid-column:auto}
 .tplbox .chip{min-height:40px;font-size:14px}
 .preview{font-size:14px;color:var(--muted);margin:12px 0 12px}
 .btn-outline{
