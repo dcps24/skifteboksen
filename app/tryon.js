@@ -118,15 +118,6 @@
     document.querySelectorAll("#kinds .chip").forEach(function (b) {
       var on = b.dataset.kind === state.kind; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     });
-    var tones = $("tones"); tones.textContent = "";
-    TONES.forEach(function (c, i) {
-      var b = el("button", "sw" + (i === state.tone ? " on" : "")); b.type = "button";
-      b.style.background = c;
-      b.setAttribute("aria-label", t("Hudfarge " + (i + 1), "Skin tone " + (i + 1)));
-      b.setAttribute("aria-pressed", i === state.tone);
-      b.addEventListener("click", function () { state.tone = i; render(); });
-      tones.appendChild(b);
-    });
     var people = $("people"); people.textContent = "";
     data.people.forEach(function (p) {
       var b = el("button", "chip" + (p === state.person ? " on" : ""), p); b.type = "button";
