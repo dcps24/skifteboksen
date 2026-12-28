@@ -13,7 +13,7 @@
   var minimum = c.minimum, reminderWeeks = c.reminderWeeks;
   var openKey = null;
   var notify = SKIFT.prefs(data).notify;
-  var pref = { text: SKIFT.prefs(data).text, theme: SKIFT.prefs(data).theme };
+  var pref = { text: SKIFT.prefs(data).text, theme: SKIFT.prefs(data).theme, addButtons: SKIFT.prefs(data).addButtons };
   function renderPrefs() {
     var on = $("notifyOn");
     on.classList.toggle("on", notify.on);
@@ -21,11 +21,14 @@
     on.querySelector(".no").textContent = notify.on ? "På" : "Av";
     on.querySelector(".en").textContent = notify.on ? "On" : "Off";
     $("notifyTime").value = notify.time;
+    var ab = $("addBtnsOn"); ab.classList.toggle("on", pref.addButtons); ab.setAttribute("aria-pressed", pref.addButtons);
+    ab.querySelector(".no").textContent = pref.addButtons ? "På" : "Av"; ab.querySelector(".en").textContent = pref.addButtons ? "On" : "Off";
     document.querySelectorAll("[data-text]").forEach(function (b) { var x = b.dataset.text === pref.text; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
     document.querySelectorAll("[data-theme]").forEach(function (b) { var x = b.dataset.theme === pref.theme; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
   }
   $("notifyOn").addEventListener("click", function () { notify.on = !notify.on; renderPrefs(); persist(); });
   $("notifyTime").addEventListener("change", function () { if (this.value) { notify.time = this.value; persist(); } });
+  $("addBtnsOn").addEventListener("click", function () { pref.addButtons = !pref.addButtons; renderPrefs(); persist(); });
   document.querySelectorAll("[data-text]").forEach(function (b) { b.addEventListener("click", function () { pref.text = b.dataset.text; renderPrefs(); persist(); }); });
   document.querySelectorAll("[data-theme]").forEach(function (b) { b.addEventListener("click", function () { pref.theme = b.dataset.theme; renderPrefs(); persist(); }); });
 

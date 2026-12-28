@@ -69,7 +69,7 @@
       plus.type = "button";
       plus.setAttribute("aria-label", t("Legg til ett " + r.n + " for " + r.p, "Add one " + r.n + " for " + r.p));
       plus.addEventListener("click", function () { addOne(r.p, r.n); });
-      side.appendChild(plus);
+      if (SKIFT.prefs(load()).addButtons) side.appendChild(plus);
       row.appendChild(side);
       list.appendChild(row);
     });

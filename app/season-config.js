@@ -35,7 +35,8 @@
     return {
       notify: { on: !!n.on, time: n.time || "18:00" },
       text: p.text || "standard",
-      theme: p.theme || "system"
+      theme: p.theme || "system",
+      addButtons: p.addButtons !== false
     };
   }
   var DARK_CSS = "html.dark{--page:#1B1424;--card:#2A2034;--lilac:#3A2C4D;--ink:#F3EEF9;--muted:#BBAED0;--line:#43375A;--deep:#4A3A62}";
