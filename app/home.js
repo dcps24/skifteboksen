@@ -83,7 +83,7 @@
     var view = b.getAttribute("data-go");
     if (view === "home") return;
     if (window.parent !== window) window.parent.postMessage({ skifteboksenView: view }, "*");
-    else window.location.href = { add: "add.html", next: "status.html", profile: "profile.html" }[view];
+    else window.location.href = { add: "add.html", next: "status.html", profile: "profile.html", tryon: "tryon.html" }[view];
   });
 
   document.querySelectorAll(".langsw button").forEach(function (b) {
