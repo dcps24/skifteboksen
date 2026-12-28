@@ -66,7 +66,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 }
 .chip:hover{border-color:var(--plum)}
 .chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
-.chip.dash{background:transparent;border:1.5px dashed var(--plum);color:var(--plum)}
+.chip.dash{background:var(--card);border:1px solid var(--line);color:var(--plum)}
 .chip small{display:block;font-size:12px;font-weight:400;opacity:.85}
 
 /* Sports: a list, one item per row, so long names never break the grid */
@@ -78,7 +78,7 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 
 /* Note */
 .field,.note-field{
-  width:100%; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  width:100%; border:1px solid var(--line); background:var(--card); color:var(--ink);
   font:inherit; font-size:16px; border-radius:var(--r-control); padding:12px 14px;
 }
 .note-field{min-height:76px;resize:vertical}
