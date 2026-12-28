@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skifteboksen – hjem</title>
 <style>
-:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--r-card:24px;--r-control:16px}
+:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--deep:#3B2A4F;--r-card:24px;--r-control:16px}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;padding:16px 20px 104px}
 html:not(.en) .en{display:none}
@@ -18,10 +18,10 @@ html.en .no{display:none}
 .langsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .langsw button.on{background:var(--plum);color:#fff}
 .search{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px;color:var(--muted);font-size:15px}
-.summary{margin-top:18px;background:var(--ink);color:#fff;border-radius:var(--r-card);padding:20px}
-.summary .k{font-size:13px;color:var(--lilac)}
+.summary{margin-top:18px;background:var(--deep);color:#fff;border-radius:var(--r-card);padding:20px}
+.summary .k{font-size:13px;color:#E9DDF5}
 .summary .v{font:700 24px/1.2 Georgia,serif;margin-top:6px}
-.summary .m{display:flex;justify-content:space-between;font-size:14px;color:var(--lilac);margin-top:12px}
+.summary .m{display:flex;justify-content:space-between;font-size:14px;color:#E9DDF5;margin-top:12px}
 .summary .bar{height:8px;border-radius:999px;background:#4f3d66;margin-top:14px;overflow:hidden}
 .summary .bar>span{display:block;height:100%;background:#fff;border-radius:999px}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px}
@@ -42,7 +42,7 @@ html.en .no{display:none}
 .tab{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;min-height:44px}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 .tab.on{color:var(--plum);font-weight:700}
-.fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:30px;line-height:1;cursor:pointer;justify-self:center;margin-top:-22px;box-shadow:0 2px 6px rgba(59,42,79,.25)}
+.fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:30px;line-height:1;cursor:pointer;justify-self:center;margin-top:-22px;box-shadow:0 2px 6px rgba(59,42,79,.25)}
 </style>
 </head>
 <body>
@@ -96,7 +96,7 @@ html.en .no{display:none}
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); return d && Array.isArray(d.items) ? d : null; } catch (e) { return null; } }
   function nextSwitch(now) {
-    var starts = [3, 6, 9, 12];
+    var starts = NEXT.map(function (x) { return x.start; }).sort(function (a, b) { return a - b; });
     for (var y = now.getFullYear(); y <= now.getFullYear() + 1; y++) for (var i = 0; i < starts.length; i++) { var d = new Date(y, starts[i] - 1, 1); if (d > now) return d; }
     return null;
   }

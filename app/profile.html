@@ -52,6 +52,11 @@ select.field{appearance:auto}
 .tg{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .tg.on{background:var(--plum);border-color:var(--plum);color:#fff}
 .addrow{padding:14px 18px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--page);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--plum);color:#fff}
+input[type=time].field{width:auto;min-width:120px}
+.hint{font-size:13px;color:var(--muted);margin:10px 4px 0}
 .saved{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}
 </style>
 </head>
@@ -91,6 +96,39 @@ select.field{appearance:auto}
   <button class="btn ghost" id="addCloth" type="button"><span class="no">Legg til</span><span class="en">Add</span></button>
 </div>
 
+<h2><span class="no">Varsler</span><span class="en">Notifications</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Påminnelse om sesongskifte</span><span class="en">Season switch reminder</span></div><div class="s"><span class="no">Varsle før neste sesong</span><span class="en">Notify before the next season</span></div></div>
+    <button class="tg" id="notifyOn" type="button" aria-pressed="false"><span class="no">Av</span><span class="en">Off</span></button>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Klokkeslett</span><span class="en">Time of day</span></div><div class="s"><span class="no">Når varselet kommer</span><span class="en">When the reminder arrives</span></div></div>
+    <input class="field" type="time" id="notifyTime" value="18:00" aria-label="Klokkeslett">
+  </div>
+</div>
+<p class="hint"><span class="no">Varsler sendes fra appen på telefonen. Nettsiden kan ikke sende dem.</span><span class="en">Reminders are sent by the phone app. The web page cannot send them.</span></p>
+
+<h2><span class="no">Tekst</span><span class="en">Text</span></h2>
+<div class="card"><div class="row">
+  <div class="t"><span class="no">Tekststørrelse</span><span class="en">Text size</span></div>
+  <div class="seg" role="group" aria-label="Tekststørrelse">
+    <button type="button" data-text="small"><span class="no">Liten</span><span class="en">Small</span></button>
+    <button type="button" data-text="standard"><span class="no">Standard</span><span class="en">Standard</span></button>
+    <button type="button" data-text="large"><span class="no">Stor</span><span class="en">Large</span></button>
+  </div>
+</div></div>
+
+<h2><span class="no">Utseende</span><span class="en">Appearance</span></h2>
+<div class="card"><div class="row">
+  <div class="t"><span class="no">Farger</span><span class="en">Colours</span></div>
+  <div class="seg" role="group" aria-label="Utseende">
+    <button type="button" data-theme="light"><span class="no">Lys</span><span class="en">Light</span></button>
+    <button type="button" data-theme="dark"><span class="no">Mørk</span><span class="en">Dark</span></button>
+    <button type="button" data-theme="system"><span class="no">Telefon</span><span class="en">Phone</span></button>
+  </div>
+</div></div>
+
 <div class="saved" id="saved" role="status"></div>
 
 <script src="season-config.js"></script>
@@ -109,13 +147,30 @@ select.field{appearance:auto}
   var extra = c.extra.slice();
   var minimum = c.minimum, reminderWeeks = c.reminderWeeks;
   var openKey = null;
+  var notify = SKIFT.prefs(data).notify;
+  var pref = { text: SKIFT.prefs(data).text, theme: SKIFT.prefs(data).theme };
+  function renderPrefs() {
+    var on = $("notifyOn");
+    on.classList.toggle("on", notify.on);
+    on.setAttribute("aria-pressed", notify.on);
+    on.querySelector(".no").textContent = notify.on ? "På" : "Av";
+    on.querySelector(".en").textContent = notify.on ? "On" : "Off";
+    $("notifyTime").value = notify.time;
+    document.querySelectorAll("[data-text]").forEach(function (b) { var x = b.dataset.text === pref.text; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
+    document.querySelectorAll("[data-theme]").forEach(function (b) { var x = b.dataset.theme === pref.theme; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
+  }
+  $("notifyOn").addEventListener("click", function () { notify.on = !notify.on; renderPrefs(); persist(); });
+  $("notifyTime").addEventListener("change", function () { if (this.value) { notify.time = this.value; persist(); } });
+  document.querySelectorAll("[data-text]").forEach(function (b) { b.addEventListener("click", function () { pref.text = b.dataset.text; renderPrefs(); persist(); }); });
+  document.querySelectorAll("[data-theme]").forEach(function (b) { b.addEventListener("click", function () { pref.theme = b.dataset.theme; renderPrefs(); persist(); }); });
 
   function flash(msg) {
     var s = $("saved"); s.textContent = msg;
     clearTimeout(flash.t); flash.t = setTimeout(function () { s.textContent = ""; }, 1600);
   }
   function persist() {
-    data.settings = { minimum: minimum, reminderWeeks: reminderWeeks, seasons: seasons, extraClothes: extra };
+    data.settings = Object.assign({}, data.settings || {}, { minimum: minimum, reminderWeeks: reminderWeeks, seasons: seasons, extraClothes: extra, notify: notify, prefs: pref });
+    SKIFT.applyPrefs(document);
     SKIFT.save(data);
     flash(t("Lagret", "Saved"));
   }
@@ -237,7 +292,7 @@ select.field{appearance:auto}
     else window.location.href = view === "home" ? "../" : (view + ".html");
   });
 
-  renderSteppers(); renderSeasons(); renderClothes();
+  renderSteppers(); renderSeasons(); renderClothes(); renderPrefs();
 })();
 </script>
 </body>
