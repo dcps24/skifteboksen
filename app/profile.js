@@ -165,14 +165,5 @@
       flash(r === "shared" ? t("Delt", "Shared") : t("Lagret", "Saved"));
     }, function () { flash(t("Kunne ikke eksportere", "Could not export")); });
   });
-  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
-  $("importFile").addEventListener("change", function () {
-    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
-    var msg = t("Dette erstatter klærne på denne enheten. Vil du fortsette?", "This replaces the clothes on this device. Continue?");
-    if (!confirm(msg)) return;
-    SKIFT.importData(f).then(function () { location.reload(); }, function () {
-      flash(t("Kunne ikke lese filen", "Could not read the file"));
-    });
-  });
   renderSteppers(); renderSeasons(); renderClothes(); renderPrefs();
 })();
