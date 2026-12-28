@@ -112,6 +112,7 @@
   var SPARE_NAME = "Skifteklær";
   var SPARE_DEFAULT = { no: "Undertøy, sokker, bukse, genser og et ekstra varmlag", en: "Underwear, socks, trousers, a top and an extra warm layer" };
   var noteTouched = false;
+  function updateCounter() { $("counter").textContent = $("note").value.length + " / 140"; }
   function isEnNow() { return document.documentElement.classList.contains("en"); }
   function spareDefault() { return isEnNow() ? SPARE_DEFAULT.en : SPARE_DEFAULT.no; }
   function refreshNotePlaceholder() {
@@ -126,8 +127,8 @@
   function selectCat(name) {
     var previous = sel.cat;
     sel.cat = name;
-    if (name === SPARE_NAME && !noteTouched) $("note").value = spareDefault();
-    if (previous === SPARE_NAME && name !== SPARE_NAME && !noteTouched) $("note").value = "";
+    if (name === SPARE_NAME && !noteTouched) $("note").value = spareDefault(); updateCounter();
+    if (previous === SPARE_NAME && name !== SPARE_NAME && !noteTouched) $("note").value = ""; updateCounter();
     renderCats(); renderSports(); renderSpare();
   }
   function saveItem() {
@@ -139,7 +140,7 @@
     if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
     toast(document.documentElement.classList.contains("en") ? "Saved to " + sel.person : "Lagret for " + sel.person);
     noteTouched = false;
-    $("note").value = sel.cat === SPARE_NAME ? spareDefault() : "";
+    $("note").value = sel.cat === SPARE_NAME ? spareDefault() : ""; updateCounter();
   }
 
   // Events
@@ -160,7 +161,7 @@
     var b = e.target.closest("[data-cat]"); if (!b) return;
     selectCat(b.dataset.cat);
   });
-  $("note").addEventListener("input", function () { noteTouched = true; });
+  $("note").addEventListener("input", function () { noteTouched = true; updateCounter(); });
   $("newcatSave").addEventListener("click", addCategory);
   $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
   $("save").addEventListener("click", saveItem);
@@ -174,7 +175,7 @@
       document.documentElement.lang = en ? "en" : "nb";
       document.querySelectorAll(".langsw button").forEach(function (x) { x.classList.toggle("on", x === b); });
       renderCats(); renderSports(); renderSpare(); refreshNotePlaceholder();
-      if (sel.cat === SPARE_NAME && !noteTouched) $("note").value = spareDefault();
+      if (sel.cat === SPARE_NAME && !noteTouched) $("note").value = spareDefault(); updateCounter();
     });
   });
 
