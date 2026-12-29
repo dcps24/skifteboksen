@@ -135,6 +135,46 @@
     });
   });
 
+  // Children: editable names. Renaming a child also updates their saved items.
+  function childNameError(name, except) {
+    if (!name) return t("Skriv et navn.", "Write a name.");
+    var dup = (data.people || []).some(function (p, i) { return i !== except && p.toLowerCase() === name.toLowerCase(); });
+    return dup ? t("Det finnes allerede et barn med dette navnet.", "A child with this name already exists.") : "";
+  }
+  function renderPeople() {
+    var box = $("people"); box.textContent = "";
+    var people = data.people || [];
+    if (!people.length) { box.appendChild(el("div", "row", t("Ingen barn lagt til ennå.", "No children added yet."))); return; }
+    people.forEach(function (name, idx) {
+      var row = el("div", "row child-row");
+      var inp = el("input", "field child-name"); inp.value = name; inp.maxLength = 30;
+      inp.setAttribute("aria-label", t("Navn på barn", "Child's name"));
+      var btn = el("button", "btn ghost", t("Lagre", "Save")); btn.type = "button";
+      var err = el("div", "s"); err.style.color = "#B3261E";
+      btn.addEventListener("click", function () {
+        var v = inp.value.trim();
+        var e = childNameError(v, idx);
+        if (e) { err.textContent = e; return; }
+        var old = data.people[idx];
+        if (v === old) { flash(t("Lagret", "Saved")); return; }
+        data.people[idx] = v;
+        (data.items || []).forEach(function (it) { if (it.p === old) it.p = v; });
+        persist(); renderPeople();
+      });
+      row.appendChild(inp); row.appendChild(btn);
+      var wrap = el("div"); wrap.appendChild(row); wrap.appendChild(err);
+      box.appendChild(wrap);
+    });
+  }
+  $("addChild").addEventListener("click", function () {
+    var inp = $("newChild"); var v = inp.value.trim();
+    var e = childNameError(v, -1);
+    if (e) { flash(e); return; }
+    data.people = (data.people || []).concat([v]);
+    inp.value = ""; persist(); renderPeople();
+  });
+  renderPeople();
+
   $("addCloth").addEventListener("click", function () {
     var inp = $("newCloth"); var v = inp.value.trim(); if (!v) return;
     if (allClothes().indexOf(v) === -1) extra.push(v);

@@ -92,7 +92,6 @@
         var row = el("div", "sitem");
         row.appendChild(el("div", "iname", name));
         var pills = el("div", "pills");
-        if (!people.length) pills.appendChild(el("span", "pill", isEn() ? "Add a child first" : "Legg til et barn først"));
         people.forEach(function (p) {
           var have = haveCount(data || { people: [], items: [] }, p, name);
           var left = Math.max(0, MIN - have);
