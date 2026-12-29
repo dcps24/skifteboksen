@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – hjem</title>
+<style>
+:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--deep:#3B2A4F;--r-card:24px;--r-control:16px}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;padding:16px 20px 104px}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 Georgia,serif}
+.brand .logo{width:30px;height:30px;flex:none}
+.langsw{display:inline-flex;background:var(--lilac);border-radius:999px;padding:4px;gap:2px}
+.langsw button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1 system-ui,sans-serif;cursor:pointer}
+.langsw button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.langsw button.on{background:var(--plum);color:#fff;box-shadow:0 1px 3px rgba(59,42,79,.2)}
+.search{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px;color:var(--muted);font-size:15px}
+.summary{margin-top:18px;background:var(--deep);color:#fff;border-radius:var(--r-card);padding:20px}
+.summary .k{font-size:13px;color:#E9DDF5}
+.summary .v{font:700 24px/1.2 Georgia,serif;margin-top:6px}
+.summary .m{display:flex;justify-content:space-between;font-size:14px;color:#E9DDF5;margin-top:12px}
+.summary .bar{height:8px;border-radius:999px;background:#4f3d66;margin-top:14px;overflow:hidden}
+.summary .bar>span{display:block;height:100%;background:#fff;border-radius:999px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px}
+.sec h2{font:700 18px/1.3 Georgia,serif;margin:0}
+.sec a{font-size:14px;color:var(--plum);font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-control);min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:10px}
+.cat svg{width:26px;height:26px;stroke:var(--plum);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cat:hover{border-color:var(--plum)}
+.list{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{font-size:15px;font-weight:600}
+.item .s{font-size:13px;color:var(--muted)}
+.miss{font-size:13px;font-weight:700;color:var(--plum);white-space:nowrap}
+.empty{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;font-size:15px}
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));height:72px}
+.tab{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;min-height:44px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tab.on{color:var(--plum);font-weight:700}
+.fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:30px;line-height:1;cursor:pointer;justify-self:center;margin-top:-22px;box-shadow:0 2px 6px rgba(59,42,79,.25)}
+
+.tryon{display:flex;align-items:center;gap:14px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;color:var(--ink);text-decoration:none;min-height:64px}
+.tryon-ic{width:44px;height:44px;border-radius:50%;background:var(--lilac);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.tryon-t{flex:1;font:700 17px/1.25 Georgia,serif}
+.tryon-s{display:block;font:400 13px/1.4 system-ui,sans-serif;color:var(--muted);margin-top:2px}
+.tryon-go{font-size:22px;color:var(--plum);font-weight:700}
+.welcome{position:fixed;inset:0;background:rgba(59,42,79,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.welcome .box{background:var(--card);border-radius:var(--r-card);padding:24px;max-width:380px;width:100%;box-shadow:0 8px 24px rgba(59,42,79,.25)}
+.welcome h2{font:700 22px/1.2 Georgia,serif;margin:0 0 8px}
+.welcome p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.welcome button{display:block;width:100%;min-height:52px;border-radius:999px;border:0;font:700 16px/1 Georgia,serif;cursor:pointer;margin-top:10px}
+.welcome .primary{background:var(--plum);color:#fff}
+.welcome .secondary{background:var(--card);color:var(--plum);border:1px solid var(--plum)}
+.side{display:flex;align-items:center;gap:8px;flex:none}
+.plus1{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--plum);background:var(--card);color:var(--plum);font:700 16px/1 Georgia,serif;cursor:pointer;padding:0 12px}
+.plus1:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+/* QA fixes: tap targets and narrow phones */
+.topbar{flex-wrap:wrap;gap:8px}
+.sec a,.lead a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.seg button{min-height:40px}
+@media (max-width:380px){.langsw button{padding:0 10px;font-size:13px}.brand{font-size:16px}.langsw{padding:3px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7A4FA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skifteboksen">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand"><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#7A4FA3"/>
+  <rect x="12" y="14" width="40" height="12" rx="5" fill="#E9DDF5"/>
+  <rect x="27" y="18" width="10" height="3.5" rx="1.75" fill="#7A4FA3"/>
+  <path d="M14 27 H50 V44 Q50 50 44 50 H20 Q14 50 14 44 Z" fill="#FFFFFF"/>
+  <g fill="none" stroke="#7A4FA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 40 V38.5 C32 36.8 35.2 36.2 35.2 33.6 C35.2 31.6 33.4 30.5 31.8 30.8"/>
+    <path d="M32 40 L22.5 45.2 Q21 46 22.5 46.8 H41.5 Q43 46 41.5 45.2 Z"/>
+  </g></svg>Skifteboksen</span>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<div class="search"><span class="no">Søk klær, barn eller plagg…</span><span class="en">Search clothes, children or items…</span></div>
+
+<section class="summary" id="summary" aria-live="polite">
+  <div class="k" id="sumKey"></div>
+  <div class="v" id="sumVal"></div>
+  <div class="m"><span id="sumLeft"></span><span id="sumMissing"></span></div>
+  <div class="bar"><span id="sumBar" style="width:0"></span></div>
+</section>
+
+<a class="tryon" href="#" data-go="tryon"><span class="tryon-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#7A4FA3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c0-1.6 2.2-2.4 2.2-4.1a2.2 2.2 0 1 0-4.4 0"/><path d="M12 7.5 3.8 13.2a1.4 1.4 0 0 0 .8 2.6h15a1.4 1.4 0 0 0 .8-2.6z"/></svg></span><span class="tryon-t"><span class="no">Prøv på klærne</span><span class="en">Try on the clothes</span><span class="tryon-s"><span class="no">Se hvordan de sitter på en figur</span><span class="en">See how they fit on a figure</span></span></span><span class="tryon-go" aria-hidden="true">›</span></a>
+<div class="sec"><h2><span class="no">Kategorier</span><span class="en">Categories</span></h2></div>
+<div class="grid" id="cats"></div>
+
+<div class="sec"><h2><span class="no">Mangler nå</span><span class="en">Missing now</span></h2><a href="#" data-go="next"><span class="no">Se alle</span><span class="en">See all</span></a></div>
+<div id="missing"></div>
+
+<nav class="tabs" aria-label="Hovedmeny">
+  <button class="tab on" data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="no">Hjem</span><span class="en">Home</span></button>
+  <button class="tab" data-go="add"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg><span class="no">Klær</span><span class="en">Clothes</span></button>
+  <button class="fab" data-go="add" aria-label="Legg til klær"><span class="no">+</span></button>
+  <button class="tab" data-go="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="no">Sesong</span><span class="en">Season</span></button>
+  <button class="tab" data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="no">Profil</span><span class="en">Profile</span></button>
+</nav>
+
+<script src="vendor/fflate.js"></script>
+<script src="season-config.js"></script>
+<script src="home.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

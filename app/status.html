@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – neste sesong</title>
+<style>
+/* Same tokens as the Add clothes page. Cards 24px, controls 16px, pills only for chips and buttons. */
+:root{
+  --page:#F7F2FA; --card:#FFFFFF; --lilac:#E9DDF5; --pink:#F6DDE6;
+  --plum:#7A4FA3; --ink:#3B2A4F; --muted:#6E5C7E; --line:#E2D6EE;
+  --r-card:24px; --r-control:16px; --gap:24px;
+;--deep:#3B2A4F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0 auto; max-width:520px; min-height:100vh;
+  background:var(--page); color:var(--ink);
+  font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;
+  padding:16px 20px 40px;
+}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+:focus-visible{outline:3px solid var(--plum); outline-offset:2px}
+
+/* Header: identical to the Add clothes page */
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.home{font:700 17px/1 Georgia,serif;color:var(--ink);text-decoration:none;padding:12px 0;display:flex;align-items:center;gap:8px}
+.home .logo{width:28px;height:28px;flex:none}
+.home .back{font-size:18px}
+.langsw{display:inline-flex;background:var(--lilac);border-radius:999px;padding:4px;gap:2px}
+.langsw button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1 system-ui,sans-serif;cursor:pointer}
+.langsw button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.langsw button.on{background:var(--plum);color:#fff;box-shadow:0 1px 3px rgba(59,42,79,.2)}
+
+h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
+.lead{margin:0;font-size:15px;color:var(--muted)}
+
+/* Reminder banner */
+.banner{margin-top:var(--gap);background:var(--pink);border-radius:var(--r-control);padding:14px 16px;font-size:14px;line-height:1.5}
+
+/* Season card: the countdown, the one dark card on the page */
+.season{margin-top:var(--gap);background:var(--deep);color:#fff;border-radius:var(--r-card);padding:20px}
+.season .k{font-size:13px;color:var(--lilac)}
+.season .v{font:700 24px/1.2 Georgia,serif;margin-top:6px}
+.season .m{font-size:14px;color:var(--lilac);margin-top:6px}
+
+/* Child cards: same white card as the Add clothes page */
+.child{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
+.child-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.child-name{font:700 19px/1.2 Georgia,serif}
+.child-count{font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:999px;background:var(--lilac);margin:12px 0 4px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--plum);border-radius:999px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.have{font-size:14px;color:var(--muted)}
+.have.note{font-style:italic;margin-top:4px}
+.miss{font-size:14px;font-weight:700;color:var(--plum);white-space:nowrap}
+.done{font-size:14px;color:var(--muted);white-space:nowrap}
+.child>.have{margin-top:12px}
+
+/* Empty state */
+.empty{margin-top:var(--gap);background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--plum);color:#fff;font:700 17px/1 Georgia,serif;padding:0 22px;text-decoration:none;margin-top:14px}
+
+.note{margin:var(--gap) 0 0;font-size:14px;color:var(--muted)}
+
+/* QA fixes: tap targets and narrow phones */
+.topbar{flex-wrap:wrap;gap:8px}
+.sec a,.lead a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.seg button{min-height:40px}
+@media (max-width:380px){.langsw button{padding:0 10px;font-size:13px}.brand{font-size:16px}.langsw{padding:3px}}
+.allseasons{margin-top:24px}
+.allseasons h2{font:700 18px/1.3 Georgia,serif;margin:0 0 10px}
+.sblock{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;margin-top:12px}
+.sblock .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sblock .sn{font:700 17px/1.2 Georgia,serif}
+.sblock .sd{font-size:13px;color:var(--muted)}
+.sitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.sitem:first-of-type{border-top:0}
+.sitem .iname{font-weight:600;font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lilac);color:var(--ink)}
+.pill.ok{background:var(--plum);color:#fff}
+.pill.next{outline:2px solid var(--plum);outline-offset:1px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7A4FA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skifteboksen">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="home.html" class="home" data-go="home"><span class="back" aria-hidden="true">←</span><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#7A4FA3"/>
+  <rect x="12" y="14" width="40" height="12" rx="5" fill="#E9DDF5"/>
+  <rect x="27" y="18" width="10" height="3.5" rx="1.75" fill="#7A4FA3"/>
+  <path d="M14 27 H50 V44 Q50 50 44 50 H20 Q14 50 14 44 Z" fill="#FFFFFF"/>
+  <g fill="none" stroke="#7A4FA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 40 V38.5 C32 36.8 35.2 36.2 35.2 33.6 C35.2 31.6 33.4 30.5 31.8 30.8"/>
+    <path d="M32 40 L22.5 45.2 Q21 46 22.5 46.8 H41.5 Q43 46 41.5 45.2 Z"/>
+  </g></svg>Skifteboksen</a>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<h1><span class="no">Neste sesong</span><span class="en">Next season</span></h1>
+<p class="lead"><span class="no">Se hva som mangler før neste sesong, per barn. Alle klesplagg skal ha minst to, så det finnes en reserve.</span><span class="en">See what is missing before the next season, per child. Every item needs at least two, so there is a spare.</span></p>
+
+<div id="banner" class="banner" hidden></div>
+<div id="season" class="season" hidden></div>
+<section class="allseasons" id="allseasons" aria-labelledby="h-all"><h2 id="h-all"><span class="no">Alle sesonger</span><span class="en">All seasons</span></h2></section>
+<div id="children"></div>
+<div id="empty" class="empty" hidden>
+  <span class="no">Ingen klær er lagt til ennå. Legg til klær først, så vises hva som mangler.</span>
+  <span class="en">No clothes have been added yet. Add clothes first, and the missing items will show here.</span>
+  <br><a class="btn" href="add.html" data-go="add"><span class="no">Legg til klær</span><span class="en">Add clothes</span></a>
+</div>
+
+<p class="note">
+  <span class="no">Påminnelsene vises her. Varsler på telefonen kommer i iPhone-versjonen. Alt lagres på denne enheten.</span>
+  <span class="en">Reminders show here. Phone notifications come with the iPhone version. Everything stays on this device.</span>
+</p>
+
+<script src="season-config.js"></script>
+<script src="status.js"></script>
+<script src="status-nav.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

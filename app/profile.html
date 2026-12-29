@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skifteboksen – profil og innstillinger</title>
+<style>
+:root{--page:#F7F2FA;--card:#FFFFFF;--lilac:#E9DDF5;--pink:#F6DDE6;--plum:#7A4FA3;--ink:#3B2A4F;--muted:#6E5C7E;--line:#E2D6EE;--r-card:24px;--r-control:16px}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.5 "Helvetica Neue",Roboto,Arial,sans-serif;padding:16px 20px 40px}
+html:not(.en) .en{display:none}
+html.en .no{display:none}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.home{font:700 17px/1 Georgia,serif;color:var(--ink);text-decoration:none;padding:12px 0;display:flex;align-items:center;gap:8px}
+.home .logo{width:28px;height:28px;flex:none}
+.home .back{font-size:18px}
+.langsw{display:inline-flex;background:var(--lilac);border-radius:999px;padding:4px;gap:2px}
+.langsw button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1 system-ui,sans-serif;cursor:pointer}
+.langsw button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.langsw button.on{background:var(--plum);color:#fff;box-shadow:0 1px 3px rgba(59,42,79,.2)}
+h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
+.lead{margin:0;font-size:15px;color:var(--muted)}
+h2{font:700 18px/1.3 Georgia,serif;margin:28px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line);min-height:60px}
+.row:first-child{border-top:0}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--muted)}
+.step{display:inline-flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px/1 Georgia,serif;cursor:pointer}
+.step output{min-width:28px;text-align:center;font-weight:700}
+.season{border-top:1px solid var(--line)}
+.season:first-child{border-top:0}
+.season>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.season .t{font:700 17px/1.2 Georgia,serif}
+.season .s{font-size:13px;color:var(--muted)}
+.chev{transition:transform .15s;color:var(--plum);font-weight:700}
+.season.open .chev{transform:rotate(90deg)}
+.panel{display:none;padding:4px 18px 18px}
+.season.open .panel{display:block}
+.child-name{flex:1;min-width:0}
+.child-row{display:flex;gap:10px;align-items:center}
+.field{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;border-radius:999px;padding:0 16px}
+select.field{appearance:auto}
+.inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--plum);color:#fff;font:700 16px/1 Georgia,serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum);border:1px solid var(--plum)}
+.items{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--page);border-radius:var(--r-control);padding:10px 14px;font-size:15px}
+.item button{background:none;border:0;color:var(--plum);font:inherit;font-weight:700;cursor:pointer;min-height:36px;padding:0 6px}
+.clothes{margin-top:8px}
+.cl{padding:14px 18px;border-top:1px solid var(--line)}
+.cl:first-child{border-top:0}
+.cl .name{font-weight:600;margin-bottom:8px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.tg{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tg.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.addrow{padding:14px 18px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--page);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--plum);color:#fff}
+input[type=time].field{width:auto;min-width:120px}
+.hint{font-size:13px;color:var(--muted);margin:10px 4px 0}
+.saved{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}
+
+/* QA fixes: tap targets and narrow phones */
+.topbar{flex-wrap:wrap;gap:8px}
+.sec a,.lead a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.seg button{min-height:40px}
+@media (max-width:380px){.langsw button{padding:0 10px;font-size:13px}.brand{font-size:16px}.langsw{padding:3px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7A4FA3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skifteboksen">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="home.html" class="home" data-go="home"><span class="back" aria-hidden="true">←</span><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#7A4FA3"/>
+  <rect x="12" y="14" width="40" height="12" rx="5" fill="#E9DDF5"/>
+  <rect x="27" y="18" width="10" height="3.5" rx="1.75" fill="#7A4FA3"/>
+  <path d="M14 27 H50 V44 Q50 50 44 50 H20 Q14 50 14 44 Z" fill="#FFFFFF"/>
+  <g fill="none" stroke="#7A4FA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 40 V38.5 C32 36.8 35.2 36.2 35.2 33.6 C35.2 31.6 33.4 30.5 31.8 30.8"/>
+    <path d="M32 40 L22.5 45.2 Q21 46 22.5 46.8 H41.5 Q43 46 41.5 45.2 Z"/>
+  </g></svg>Skifteboksen</a>
+  <span class="langsw" role="group" aria-label="Språk / Language">
+    <button class="on" data-lang="no" aria-pressed="true">Norsk</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<h1><span class="no">Profil og innstillinger</span><span class="en">Profile and settings</span></h1>
+<p class="lead"><span class="no">Sesonger, klær og påminnelser. Endringer lagres på denne enheten.</span><span class="en">Seasons, clothes and reminders. Changes are saved on this device.</span></p>
+
+<h2><span class="no">Innstillinger</span><span class="en">Settings</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Minst per klesplagg</span><span class="en">Minimum per item</span></div><div class="s"><span class="no">Reserve for hvert plagg</span><span class="en">A spare for every item</span></div></div>
+    <div class="step"><button type="button" data-step="minimum" data-d="-1" aria-label="Mindre">−</button><output id="minimum">2</output><button type="button" data-step="minimum" data-d="1" aria-label="Mer">+</button></div>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Påminnelse før sesongstart</span><span class="en">Reminder before the season</span></div><div class="s"><span class="no">Antall uker før første dag i måneden</span><span class="en">Weeks before the first day of the month</span></div></div>
+    <div class="step"><button type="button" data-step="reminderWeeks" data-d="-1" aria-label="Færre uker">−</button><output id="reminderWeeks">4</output><button type="button" data-step="reminderWeeks" data-d="1" aria-label="Flere uker">+</button></div>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Vis +1-knapper</span><span class="en">Show +1 buttons</span></div><div class="s"><span class="no">Legg til ett manglende plagg fra Hjem</span><span class="en">Add one missing item from Hjem</span></div></div>
+    <button class="tg" id="addBtnsOn" type="button" aria-pressed="true"><span class="no">På</span><span class="en">On</span></button>
+  </div>
+</div>
+
+<h2><span class="no">Barn</span><span class="en">Children</span></h2>
+<div class="card" id="people"></div>
+<div class="inline" style="margin-top:12px">
+  <input class="field" id="newChild" maxlength="30" aria-label="Nytt barn" placeholder="Navn på barn">
+  <button class="btn ghost" id="addChild" type="button"><span class="no">Legg til</span><span class="en">Add</span></button>
+</div>
+
+<h2><span class="no">Sesonger</span><span class="en">Seasons</span></h2>
+<div class="card" id="seasons"></div>
+
+<h2><span class="no">Klær og sesonger</span><span class="en">Clothes and seasons</span></h2>
+<p class="lead" style="margin-bottom:10px"><span class="no">Velg hvilke sesonger hvert klesplagg hører til.</span><span class="en">Choose which seasons each item belongs to.</span></p>
+<div class="card clothes" id="clothes"></div>
+<div class="inline" style="margin-top:12px">
+  <input class="field" id="newCloth" maxlength="40" aria-label="Nytt klesplagg" placeholder="Nytt klesplagg">
+  <button class="btn ghost" id="addCloth" type="button"><span class="no">Legg til</span><span class="en">Add</span></button>
+</div>
+
+<h2><span class="no">Varsler</span><span class="en">Notifications</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Påminnelse om sesongskifte</span><span class="en">Season switch reminder</span></div><div class="s"><span class="no">Varsle før neste sesong</span><span class="en">Notify before the next season</span></div></div>
+    <button class="tg" id="notifyOn" type="button" aria-pressed="false"><span class="no">Av</span><span class="en">Off</span></button>
+  </div>
+  <div class="row">
+    <div><div class="t"><span class="no">Klokkeslett</span><span class="en">Time of day</span></div><div class="s"><span class="no">Når varselet kommer</span><span class="en">When the reminder arrives</span></div></div>
+    <input class="field" type="time" id="notifyTime" value="18:00" aria-label="Klokkeslett">
+  </div>
+</div>
+<p class="hint"><span class="no">Varsler sendes fra appen på telefonen. Nettsiden kan ikke sende dem.</span><span class="en">Reminders are sent by the phone app. The web page cannot send them.</span></p>
+
+<h2><span class="no">Tekst</span><span class="en">Text</span></h2>
+<div class="card"><div class="row">
+  <div class="t"><span class="no">Tekststørrelse</span><span class="en">Text size</span></div>
+  <div class="seg" role="group" aria-label="Tekststørrelse">
+    <button type="button" data-text="small"><span class="no">Liten</span><span class="en">Small</span></button>
+    <button type="button" data-text="standard"><span class="no">Standard</span><span class="en">Standard</span></button>
+    <button type="button" data-text="large"><span class="no">Stor</span><span class="en">Large</span></button>
+  </div>
+</div></div>
+
+<h2><span class="no">Utseende</span><span class="en">Appearance</span></h2>
+<div class="card"><div class="row">
+  <div class="t"><span class="no">Farger</span><span class="en">Colours</span></div>
+  <div class="seg" role="group" aria-label="Utseende">
+    <button type="button" data-theme="light"><span class="no">Lys</span><span class="en">Light</span></button>
+    <button type="button" data-theme="dark"><span class="no">Mørk</span><span class="en">Dark</span></button>
+    <button type="button" data-theme="system"><span class="no">Telefon</span><span class="en">Phone</span></button>
+  </div>
+</div></div>
+
+<h2><span class="no">Data</span><span class="en">Data</span></h2>
+<div class="card">
+  <div class="row">
+    <div><div class="t"><span class="no">Eksporter klær</span><span class="en">Export clothes</span></div><div class="s"><span class="no">Lagre alt som en zip-fil</span><span class="en">Save everything as a zip file</span></div></div>
+    <button class="btn ghost" id="exportBtn" type="button"><span class="no">Eksporter</span><span class="en">Export</span></button>
+  </div>
+</div>
+<p class="hint"><span class="no">Eksporten lagres der telefonen lar deg velge. På iPhone er det iCloud Drive eller Filer. På Android er det Filer, Google Disk eller Nedlastinger. Import gjøres når du starter appen på en ny enhet.</span><span class="en">The export is saved wherever your phone lets you choose. On iPhone that is iCloud Drive or Files. On Android it is Files, Google Drive or Downloads. Import happens when you first open the app on a new device.</span></p>
+
+<div class="saved" id="saved" role="status"></div>
+
+<script src="vendor/fflate.js"></script>
+<script src="season-config.js"></script>
+<script src="profile.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
