@@ -1,6 +1,6 @@
 // Skifteboksen service worker: lets the app open offline once it has been visited.
 // Scope is the app folder. Bump CACHE when any app file changes.
-var CACHE = "skifteboksen-v14";
+var CACHE = "skifteboksen-v15";
 var SHELL = [
   "./", "./home.html", "./add.html", "./status.html", "./profile.html", "./tryon.html",
   "./home.js", "./add.js", "./add-nav.js", "./status.js", "./status-nav.js", "./profile.js", "./tryon.js",

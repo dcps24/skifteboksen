@@ -139,8 +139,10 @@
     var item = { n: sel.cat, cat: sel.cat, p: sel.person, d: false, sport: !!info, seasons: info ? info.seasons : null, at: new Date().toISOString() };
     var note = $("note").value.trim();
     if (note) item.note = note.slice(0, 140);
+    if (photo) item.photo = photo;
     data.items.push(item);
-    if (!save(data)) { $("err").textContent = "Kunne ikke lagre på denne enheten."; return; }
+    if (!save(data)) { data.items.pop(); $("err").textContent = isEnNow() ? "Could not save on this device (the photo may be too large)." : "Kunne ikke lagre på denne enheten (bildet kan være for stort)."; return; }
+    resetPhoto();
     toast(document.documentElement.classList.contains("en") ? "Saved to " + sel.person : "Lagret for " + sel.person);
     noteTouched = false;
     $("note").value = sel.cat === SPARE_NAME ? spareDefault() : ""; updateCounter();
@@ -168,7 +170,51 @@
   $("newcatSave").addEventListener("click", addCategory);
   $("newcatName").addEventListener("keydown", function (e) { if (e.key === "Enter") addCategory(); });
   $("save").addEventListener("click", saveItem);
-  $("snap").addEventListener("click", function () { toast(document.documentElement.classList.contains("en") ? "Camera opens here" : "Kameraet åpnes her"); });
+  // Photo: the choice sheet (take a photo, choose a photo, or fill in the form)
+  var photo = null;
+  var snapHTML = $("snap").innerHTML;
+  function openSheet() { $("sheet").hidden = false; $("optCamera").focus(); }
+  function closeSheet() { $("sheet").hidden = true; $("snap").focus(); }
+  $("snap").addEventListener("click", openSheet);
+  $("optCancel").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", function (e) { if (e.target === this) closeSheet(); });
+  $("optCamera").addEventListener("click", function () { $("camIn").click(); });
+  $("optGallery").addEventListener("click", function () { $("galIn").click(); });
+  $("optForm").addEventListener("click", function () {
+    $("sheet").hidden = true;
+    $("cats").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("camIn").addEventListener("change", function () { onPick(this); });
+  $("galIn").addEventListener("change", function () { onPick(this); });
+  // Shrinks the photo so it fits on the phone, as a JPEG data string
+  function readPhoto(f) {
+    return createImageBitmap(f).then(function (img) {
+      var s = Math.min(1, 480 / Math.max(img.width, img.height));
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      if (img.close) img.close();
+      return c.toDataURL("image/jpeg", 0.72);
+    });
+  }
+  function onPick(input) {
+    var f = input.files && input.files[0]; input.value = "";
+    $("sheet").hidden = true;
+    if (!f) return;
+    readPhoto(f).then(function (data) { photo = data; showPhoto(); }, function () {
+      toast(isEnNow() ? "Could not read the photo" : "Kunne ikke lese bildet");
+    });
+  }
+  function showPhoto() {
+    var b = $("snap"); b.textContent = "";
+    var im = document.createElement("img"); im.src = photo; im.className = "photo-preview";
+    im.alt = isEnNow() ? "Chosen photo" : "Valgt bilde";
+    b.appendChild(im);
+    var cap = document.createElement("span"); cap.className = "photo-title";
+    cap.textContent = isEnNow() ? "Photo added. Tap to change" : "Bilde lagt til. Trykk for å endre";
+    b.appendChild(cap);
+  }
+  function resetPhoto() { photo = null; $("snap").innerHTML = snapHTML; }
 
   // Language switch (same markup as the website)
   document.querySelectorAll(".langsw button").forEach(function (b) {

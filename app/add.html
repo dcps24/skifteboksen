@@ -123,6 +123,14 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 
+.sheet{position:fixed;inset:0;background:rgba(59,42,79,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.sheet[hidden]{display:none}
+.sheet-box{background:var(--card);border-radius:var(--r-card);padding:20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.sheet-box h2{font:700 20px/1.2 Georgia,serif;margin:0 0 6px}
+.sheet-btn{min-height:52px;border-radius:999px;border:1px solid var(--plum);background:var(--card);color:var(--plum);font:700 16px/1 Georgia,serif;cursor:pointer}
+.sheet-btn.primary{background:var(--plum);color:#fff}
+.sheet-cancel{min-height:48px;border:0;background:transparent;color:var(--muted);font:600 15px/1 system-ui,sans-serif;cursor:pointer}
+.photo-preview{width:72px;height:72px;border-radius:16px;object-fit:cover;display:block;margin:0 auto 8px}
 /* QA fixes: tap targets and narrow phones */
 .topbar{flex-wrap:wrap;gap:8px}
 .sec a,.lead a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
@@ -161,6 +169,18 @@ h1{font:700 28px/1.15 Georgia,serif;margin:20px 0 6px}
   <span class="photo-title"><span class="no">Ta bilde av klærne</span><span class="en">Photograph the clothes</span></span>
   <span class="photo-sub"><span class="no">Fotografer klærne, ikke barna.</span><span class="en">Photograph the clothes, not the children.</span></span>
 </button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle"><span class="no">Legg til klær</span><span class="en">Add clothes</span></h2>
+    <button class="sheet-btn primary" id="optCamera" type="button"><span class="no">Ta bilde</span><span class="en">Take a photo</span></button>
+    <button class="sheet-btn" id="optGallery" type="button"><span class="no">Velg bilde</span><span class="en">Choose a photo</span></button>
+    <button class="sheet-btn" id="optForm" type="button"><span class="no">Fyll inn skjema</span><span class="en">Fill in the form</span></button>
+    <button class="sheet-cancel" id="optCancel" type="button"><span class="no">Avbryt</span><span class="en">Cancel</span></button>
+  </div>
+</div>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" hidden>
+
 
 
 
